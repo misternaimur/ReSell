@@ -50,9 +50,7 @@ module.exports = (app, collections) => {
     try {
       const email = req.query.email;
       if (!email) {
-        return res
-          .status(400)
-          .json({ success: false, message: "Email is required" });
+        return res.status(400).json({ success: false, message: "Email is required" });
       }
 
       const user = await collections.usersCollection.findOne({ email });

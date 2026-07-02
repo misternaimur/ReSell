@@ -13,6 +13,7 @@ const nextConfig = {
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "nai-sell-server.vercel.app" },
+      { protocol: "https", hostname: "api.dicebear.com" },
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "api.dicebear.com" },
       { protocol: "https", hostname: "lh3.googleusercontent.com" },
@@ -20,6 +21,9 @@ const nextConfig = {
       { protocol: "https", hostname: "*.googleapis.com" },
       { protocol: "https", hostname: "i.ibb.co" }, // Imgbub image hosting path
     ],
+    dangerouslyAllowSVG: true, 
+    contentDispositionType: "attachment",
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
 };
 
