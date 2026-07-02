@@ -19,6 +19,7 @@ import {
   getSellerProducts,
   deleteProduct,
 } from "@/lib/api/sellerActions"; // ⚡ প্রয়োজনীয় সব অ্যাকশন ইমপোর্ট করা হলো
+import Image from "next/image";
 
 const MyProducts = () => {
   // Live Database States
@@ -237,13 +238,15 @@ const MyProducts = () => {
                   >
                     {/* প্রোডাক্ট ইমেজ ও টাইটেল */}
                     <td className="p-4 pl-6 flex items-center gap-4">
-                      <img
+                      <Image
                         src={product.image || "/placeholder-image.png"}
+                        width={48}
+                        height={48}
                         alt={product.title}
                         className="w-12 h-12 object-cover rounded-lg bg-surface-container-high border border-outline-variant/60 shadow"
                       />
                       <div>
-                        <h4 className="font-semibold text-on-surface line-clamp-1 max-w-[180px]">
+                        <h4 className="font-semibold text-on-surface line-clamp-1 max-w-45">
                           {product.title}
                         </h4>
                         <span className="text-[10px] text-on-surface-variant/80 font-mono">
@@ -253,7 +256,9 @@ const MyProducts = () => {
                     </td>
 
                     {/* ক্যাটাগরি */}
-                    <td className="p-4 text-on-surface-variant">{product.category}</td>
+                    <td className="p-4 text-on-surface-variant">
+                      {product.category}
+                    </td>
 
                     {/* কন্ডিশন */}
                     <td className="p-4">

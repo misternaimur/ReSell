@@ -1,6 +1,6 @@
 /** @format */
 "use client";
-
+import { serverMutation } from "@/lib/api/server";
 import { useEffect, useState, useCallback } from "react";
 import { useSession } from "@/lib/auth-client";
 import Image from "next/image";
@@ -32,7 +32,7 @@ const MyProductsPage = () => {
   const [editingProduct, setEditingProduct] = useState(null);
   const [updateLoading, setUpdateLoading] = useState(false);
 
-  // এপিআই ডেটা অনুযায়ী অপশনস
+  // ক্যাটাগরি এবং কন্ডিশন অপশনস
   const categories = [
     "Electronics",
     "Gadgets",
@@ -44,7 +44,7 @@ const MyProductsPage = () => {
   ];
   const conditions = ["Used", "Like New", "Refurbished", "Good", "Pristine"];
 
-  // 🔄 [READ] - সরাসরি আপনার লোকালহোস্ট API থেকে ডেটা ফেচ করা
+  // 🔄 [READ] - ব্যাকএন্ড API থেকে ডেটা ফেচ করা
   const fetchProducts = useCallback(async () => {
     if (!sellerEmail) {
       setProducts([]);
@@ -70,43 +70,83 @@ const MyProductsPage = () => {
 
       const res = await response.json();
 
-      // 💡 ফিক্স: ডাটা সেট করার সময় রেন্ডার সাইকেলের বাইরে পাঠানো হলো
-      setTimeout(() => {
-        if (res && Array.isArray(res)) {
-          setProducts(res);
-        } else if (res && Array.isArray(res.products)) {
-          setProducts(res.products);
-        } else {
-          setProducts([]);
-        }
-      }, 0);
+      // ডাটা সেট করার স্ট্রাকচার চেক
+      if (res && Array.isArray(res)) {
+        setProducts(res);
+      } else if (res && Array.isArray(res.products)) {
+        setProducts(res.products);
+      } else {
+        setProducts([]);
+      }
     } catch (error) {
       console.error("Error fetching products from API:", error);
     } finally {
-      // 💡 ফিক্স: লোডিং স্টেটকেও নিরাপদ উপায়ে ফলস করা হলো
-      setTimeout(() => setLoading(false), 0);
+      setLoading(false);
     }
   }, [sellerEmail, search, category, condition]);
 
-  // 💡 ১০০% লিন্টার সেফ ইফেক্ট ব্লক:
-  useEffect(() => {
-    let isMounted = true;
+  // সার্চ এবং ফিল্টার হ্যান্ডলার (আপনার তৈরি করা লজিক)
+  const handleSearchChange = (value) => {
+    setSearch(value);
+    setCurrentPage(1);
+    setLoading(true);
+  };
 
-    if (isMounted) {
-      // ক্যাসকেডিং রেন্ডার এড়াতে সম্পূর্ণ প্রসেসটিকে মাইক্রো-টাস্কে পুশ করা হলো
-      setTimeout(() => {
-        setCurrentPage(1);
-        setLoading(true); // ডেটা লোড হওয়ার আগে লোডিং শুরু
-        fetchProducts();
-      }, 0);
-    }
+  const handleCategoryChange = (value) => {
+    setCategory(value);
+    setCurrentPage(1);
+    setLoading(true);
+  };
 
-    return () => {
-      isMounted = false;
-    };
-  }, [search, category, condition, fetchProducts]);
+  const handleConditionChange = (value) => {
+    setCondition(value);
+    setCurrentPage(1);
+    setLoading(true);
+  };
 
-  // 🗑️ [DELETE] - API-তে ডিলিট রিকোয়েস্ট পাঠানো
+ useEffect(() => {
+   let isMounted = true;
+
+   const fetchData = async () => {
+     if (!sellerEmail) {
+       setProducts([]);
+       setLoading(false);
+       return;
+     }
+
+     setLoading(true);
+     try {
+       const baseUrl =
+         process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+       const queryParams = new URLSearchParams({
+         email: sellerEmail,
+         search: search.trim(),
+         category,
+         condition,
+       });
+
+       const response = await fetch(`${baseUrl}/api/products?${queryParams}`);
+       const res = await response.json();
+
+       if (isMounted) {
+         setProducts(Array.isArray(res) ? res : res?.products || []);
+       }
+     } catch (error) {
+       console.error("Error:", error);
+     } finally {
+       if (isMounted) setLoading(false);
+     }
+   };
+
+   fetchData();
+
+   return () => {
+     isMounted = false;
+   };
+
+   // এখানে কোনো ফাংশন থাকবে না, শুধু ভেরিয়েবলগুলো থাকবে:
+ }, [sellerEmail, search, category, condition]);
+  // 🗑️ [DELETE] - API-তে ডিলিট রিকোয়েস্ট
   const handleDelete = async (id) => {
     const confirmDelete = window.confirm(
       "Are you sure you want to delete this product permanently from the database?",
@@ -122,7 +162,17 @@ const MyProductsPage = () => {
 
       if (response.ok) {
         alert("🎉 Product deleted successfully!");
-        setProducts((prev) => prev.filter((product) => product._id !== id));
+        setProducts((prev) => {
+          const updatedProducts = prev.filter((product) => product._id !== id);
+          // ডিলিট করার পর কারেন্ট পেজ যদি আইটেমহীন হয়ে পড়ে তবে পেজ এক ধাপ পেছনে নিয়ে যাবে
+          const nextTotalPages = Math.ceil(
+            updatedProducts.length / ITEMS_PER_PAGE,
+          );
+          if (currentPage > nextTotalPages && nextTotalPages > 0) {
+            setCurrentPage(nextTotalPages);
+          }
+          return updatedProducts;
+        });
       } else {
         alert("❌ Failed to delete product from server.");
       }
@@ -132,7 +182,7 @@ const MyProductsPage = () => {
     }
   };
 
-  // 📝 [UPDATE] - মোডাল ওপেন
+  // 📝 [UPDATE] - মোডাল ওপেন ও চেঞ্জ হ্যান্ডলার
   const openEditModal = (product) => {
     setEditingProduct({ ...product });
     setIsEditModalOpen(true);
@@ -143,15 +193,12 @@ const MyProductsPage = () => {
     setEditingProduct((prev) => ({ ...prev, [name]: value }));
   };
 
-  // 🚀 [UPDATE] - API-তে এডিটেড ডেটা পুশ করা
+  // 🚀 [UPDATE] - API-তে এডিটেড ডেটা সাবমিট করা
   const handleUpdateSubmit = async (e) => {
     e.preventDefault();
     setUpdateLoading(true);
 
     try {
-      const baseUrl =
-        process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
-
       const payload = {
         title: editingProduct.title,
         description: editingProduct.description,
@@ -163,27 +210,24 @@ const MyProductsPage = () => {
         images: editingProduct.images || [],
       };
 
-      const response = await fetch(
-        `${baseUrl}/api/products/${editingProduct._id}`,
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(payload),
-        },
+      const response = await serverMutation(
+        `api/products/${editingProduct._id}`,
+        "PUT",
+        payload,
       );
 
-      if (response.ok) {
-        alert("🎉 Product info updated successfully!");
+      if (response && response.success !== false) {
+        alert("🎉 Product info updated successfully in Database!");
         setIsEditModalOpen(false);
+
+        // ফ্রন্টএন্ডে রিয়েল-টাইমে স্টেট আপডেট
         setProducts((prev) =>
           prev.map((p) =>
             p._id === editingProduct._id ? { ...p, ...payload } : p,
           ),
         );
       } else {
-        alert("❌ Update failed on server.");
+        alert(`❌ Update failed: ${response?.message || "Server Error"}`);
       }
     } catch (error) {
       console.error("Error updating product:", error);
@@ -224,57 +268,42 @@ const MyProductsPage = () => {
       />
 
       {/* 🔍 সার্চ এবং ফিল্টার কন্ট্রোলার */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 bg-slate-900/40 backdrop-blur-md border border-slate-800 p-4 rounded-xl shadow-lg">
-        <div className="relative flex items-center col-span-1 md:col-span-2">
-          <span className="absolute left-4 text-slate-500">
-            <Magnifier className="w-4 h-4" />
-          </span>
-          <input
-            type="text"
-            placeholder="Search products by title..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-full h-11 pl-11 pr-4 rounded-xl border border-slate-800 bg-slate-950/40 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors"
-          />
-        </div>
+      {/* সার্চ ইনপুট */}
+      <input
+        type="text"
+        placeholder="Search products by title..."
+        value={search}
+        onChange={(e) => handleSearchChange(e.target.value)} // এখানে আপডেট হয়েছে
+        className="..."
+      />
 
-        <div className="relative flex items-center">
-          <span className="absolute left-4 text-slate-500">
-            <Hashtag className="w-4 h-4" />
-          </span>
-          <select
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            className="w-full h-11 pl-11 pr-4 rounded-xl border border-slate-800 bg-slate-950/40 text-white focus:outline-none focus:border-cyan-500 transition-colors appearance-none cursor-pointer"
-          >
-            <option value="">All Categories</option>
-            {categories.map((cat) => (
-              <option key={cat} value={cat} className="bg-slate-900 text-white">
-                {cat}
-              </option>
-            ))}
-          </select>
-        </div>
+      {/* ক্যাটাগরি সিলেক্ট */}
+      <select
+        value={category}
+        onChange={(e) => handleCategoryChange(e.target.value)} // এখানে আপডেট হয়েছে
+        className="..."
+      >
+        <option value="">All Categories</option>
+        {categories.map((cat) => (
+          <option key={cat} value={cat} className="bg-slate-900 text-white">
+            {cat}
+          </option>
+        ))}
+      </select>
 
-        <div className="relative flex items-center">
-          <select
-            value={condition}
-            onChange={(e) => setCondition(e.target.value)}
-            className="w-full h-11 px-4 rounded-xl border border-slate-800 bg-slate-950/40 text-white focus:outline-none focus:border-cyan-500 transition-colors appearance-none cursor-pointer"
-          >
-            <option value="">All Conditions</option>
-            {conditions.map((cond) => (
-              <option
-                key={cond}
-                value={cond}
-                className="bg-slate-900 text-white"
-              >
-                {cond}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
+      {/* কন্ডিশন সিলেক্ট */}
+      <select
+        value={condition}
+        onChange={(e) => handleConditionChange(e.target.value)} // এখানে আপডেট হয়েছে
+        className="..."
+      >
+        <option value="">All Conditions</option>
+        {conditions.map((cond) => (
+          <option key={cond} value={cond} className="bg-slate-900 text-white">
+            {cond}
+          </option>
+        ))}
+      </select>
 
       {/* 📦 ডাটা টেবিল */}
       {loading ? (
@@ -317,7 +346,8 @@ const MyProductsPage = () => {
                           <Image
                             src={imgUrl}
                             alt={product.title}
-                            fill
+                            width={48}
+                            height={48}
                             unoptimized
                             className="object-cover"
                           />
@@ -572,6 +602,6 @@ const MyProductsPage = () => {
       )}
     </div>
   );
-};
+};;
 
 export default MyProductsPage;

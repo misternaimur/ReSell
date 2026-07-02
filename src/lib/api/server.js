@@ -56,7 +56,6 @@ const exchangeToken = async () => {
 
 /**
  * Return cached JWT if available.
- * Otherwise exchange the session token only once.
  */
 const getJwtToken = async ({ forceRefresh = false } = {}) => {
   if (!forceRefresh && cachedJwt) {
@@ -67,7 +66,6 @@ const getJwtToken = async ({ forceRefresh = false } = {}) => {
     cachedJwt = null;
   }
 
-  // Prevent multiple simultaneous token exchange requests
   if (!jwtFetchPromise) {
     jwtFetchPromise = exchangeToken().finally(() => {
       jwtFetchPromise = null;
@@ -77,15 +75,8 @@ const getJwtToken = async ({ forceRefresh = false } = {}) => {
   return jwtFetchPromise;
 };
 
-/**
- * Clear cached JWT after logout or token expiration.
- */
 export const clearAuthToken = () => {
   cachedJwt = null;
-};
-
-export const primeBackendToken = async () => {
-  return getJwtToken({ forceRefresh: true });
 };
 
 export const getAuthHeaders = async () => {
@@ -115,10 +106,10 @@ const executeRequest = async (path, options, allowRetry = true) => {
   return fetch(buildApiUrl(path), retryOptions);
 };
 
+// MUTATION (For POST, PUT, DELETE)
 export const serverMutation = async (path, method, data) => {
   try {
     const authHeaders = await getAuthHeaders();
-
     const options = {
       method,
       credentials: "include",
@@ -128,80 +119,45 @@ export const serverMutation = async (path, method, data) => {
       },
     };
 
-    // Attach request body for write operations
     if (data && (method === "POST" || method === "PUT" || method === "PATCH")) {
       options.body = JSON.stringify(data);
     }
 
     const res = await executeRequest(path, options);
-
     if (!res.ok) {
-      const errorText = await res.text();
-
-      // Clear cached token if authentication fails
-      if (res.status === 401) {
-        clearAuthToken();
-      }
-
-      return {
-        success: false,
-        message: errorText || "Request failed",
-      };
+      if (res.status === 401) clearAuthToken();
+      return { success: false, message: (await res.text()) || "Request failed" };
     }
-
     return await res.json().catch(() => ({}));
   } catch (error) {
-    console.warn("API request failed:", error);
     return buildFallbackResponse(path, error);
   }
 };
 
-export const serverFetch = async (path) => {
+// FETCH (Supports Public & Private routes)
+export const serverFetch = async (path, requireAuth = false) => {
   try {
-    const authHeaders = await getAuthHeaders();
-
+    const authHeaders = requireAuth ? await getAuthHeaders() : {};
+    
     const res = await executeRequest(path, {
       cache: "no-store",
       credentials: "include",
-      headers: {
-        ...authHeaders,
-      },
+      headers: { ...authHeaders },
     });
 
     if (!res.ok) {
-      const errorText = await res.text();
-
-      // Clear cached token if authentication fails
-      if (res.status === 401) {
-        clearAuthToken();
-      }
-
-      return {
-        success: false,
-        message: errorText || "Request failed",
-      };
+      if (res.status === 401) clearAuthToken();
+      return { success: false, message: (await res.text()) || "Request failed" };
     }
-
     return await res.json().catch(() => ({}));
   } catch (error) {
-    console.warn("API request failed:", error);
     return buildFallbackResponse(path, error);
   }
 };
-
+export const primeBackendToken = async () => {
+  return await getJwtToken({ forceRefresh: true });
+};
 export const getSellerStats = async (email) => {
-  // Return default values when email is missing
-  if (!email) {
-    return {
-      success: false,
-      stats: {
-        totalProducts: 0,
-        totalSales: 0,
-        totalRevenue: 0,
-        pendingOrders: 0,
-      },
-    };
-  }
-
-  return await serverFetch(`api/seller/stats/${email}`);
+  if (!email) return { success: false, message: "Email is required" };
+  return await serverFetch(`api/seller/stats/${email}`, true);
 };

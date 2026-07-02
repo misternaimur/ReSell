@@ -5,7 +5,7 @@ import CuratedArrivals from "@/components/CuratedArrivals";
 import SuccessStories from "@/components/SuccessStories";
 import MarketplaceStats from "@/components/MarketplaceStats";
 import SustainabilityImpact from "@/components/SustainabilityImpact";
-import TrustedSellers from "@/components/TrustedSellers";
+
 
 export default function Home() {
   return (
@@ -27,9 +27,6 @@ export default function Home() {
 
       {/* Extra Section: Sustainability Impact */}
       <SustainabilityImpact />
-
-      {/* Extra Section: Trusted Sellers */}
-      <TrustedSellers />
     </div>
   );
 }

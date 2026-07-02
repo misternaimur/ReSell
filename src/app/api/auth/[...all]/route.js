@@ -53,3 +53,24 @@ export async function GET(request) {
 export async function POST(request) {
   return authPOST(sanitizeSessionDataCookie(request));
 }
+
+module.exports = (app, collections) => {
+  // মিডলওয়্যারটি সরিয়ে ফেলুন যদি এই রাউটের জন্য অথেন্টিকেশন বাধ্যতামূলক না হয়
+  app.get("/api/users/profile", async (req, res) => {
+    try {
+      const email = req.query.email;
+      if (!email) {
+        return res.status(400).json({ success: false, message: "Email is required" });
+      }
+
+      const user = await collections.usersCollection.findOne({ email });
+      if (user) {
+        res.json({ success: true, user });
+      } else {
+        res.status(404).json({ success: false, message: "User not found" });
+      }
+    } catch (error) {
+      res.status(500).json({ success: false, message: "Server Error" });
+    }
+  });
+};
