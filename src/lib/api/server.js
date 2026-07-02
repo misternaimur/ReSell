@@ -16,7 +16,7 @@ const buildFallbackResponse = (path, error) => ({
   success: false,
   message: "Unable to connect to the server right now. Please try again later.",
   path,
-  error: error?.message || "Unknown error",
+  error: error?.message ||  "Unknown error",
 });
 
 const isProtectedAuthPath = (path) =>
