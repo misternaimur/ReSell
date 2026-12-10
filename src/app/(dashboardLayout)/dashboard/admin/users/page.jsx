@@ -88,8 +88,8 @@ export default function AdminUsersPage() {
         toast.success(`User ${newStatus} successfully!`);
         setUsers((prev) =>
           prev.map((user) =>
-            user._id === userId ? { ...user, status: newStatus } : user
-          )
+            user._id === userId ? { ...user, status: newStatus } : user,
+          ),
         );
       } else {
         toast.error(`Failed to update status: ${res?.message || "Error"}`);
@@ -103,7 +103,7 @@ export default function AdminUsersPage() {
   const handleDelete = async (userId) => {
     if (
       !window.confirm(
-        "Are you absolutely sure you want to permanently delete this user? This action cannot be undone."
+        "Are you absolutely sure you want to permanently delete this user? This action cannot be undone.",
       )
     )
       return;
@@ -123,16 +123,16 @@ export default function AdminUsersPage() {
   };
 
   return (
-    <div className="space-y-8 mt-6 pb-12 text-white max-w-6xl mx-auto px-4 sm:px-0">
+    <div className="space-y-8 mt-6 pb-12 text-on-surface max-w-6xl mx-auto px-4 sm:px-0">
       <DashboardHeading
-        title="Manage Users"
+        title="Manage users"
         description="View, search, block, or remove users from the platform. Maintain platform safety and integrity."
       />
 
       {/* 🔍 Filters */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 bg-slate-900/40 backdrop-blur-md border border-slate-800 p-4 rounded-xl shadow-lg">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 bg-surface-container-lowest border border-outline-variant p-4 rounded-xl ">
         <div className="relative flex items-center col-span-1 md:col-span-2">
-          <span className="absolute left-4 text-slate-500">
+          <span className="absolute left-4 text-outline">
             <FontAwesomeIcon icon={faSearch} className="w-4 h-4" />
           </span>
           <input
@@ -140,7 +140,7 @@ export default function AdminUsersPage() {
             placeholder="Search users by name or email..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full h-11 pl-11 pr-4 rounded-xl border border-slate-800 bg-slate-950/40 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition-colors"
+            className="w-full h-11 pl-11 pr-4 rounded-xl border border-outline-variant bg-surface-container-low text-on-surface placeholder:text-outline focus:outline-none focus:border-primary transition-colors"
           />
         </div>
 
@@ -148,7 +148,7 @@ export default function AdminUsersPage() {
           <select
             value={roleFilter}
             onChange={(e) => setRoleFilter(e.target.value)}
-            className="w-full h-11 px-4 rounded-xl border border-slate-800 bg-slate-950/40 text-white focus:outline-none focus:border-amber-500 transition-colors appearance-none cursor-pointer"
+            className="w-full h-11 px-4 rounded-xl border border-outline-variant bg-surface-container-low text-on-surface focus:outline-none focus:border-primary transition-colors appearance-none cursor-pointer"
           >
             <option value="">All Roles</option>
             <option value="buyer">Buyer</option>
@@ -160,7 +160,7 @@ export default function AdminUsersPage() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="w-full h-11 px-4 rounded-xl border border-slate-800 bg-slate-950/40 text-white focus:outline-none focus:border-amber-500 transition-colors appearance-none cursor-pointer"
+            className="w-full h-11 px-4 rounded-xl border border-outline-variant bg-surface-container-low text-on-surface focus:outline-none focus:border-primary transition-colors appearance-none cursor-pointer"
           >
             <option value="">All Statuses</option>
             <option value="active">Active</option>
@@ -172,17 +172,19 @@ export default function AdminUsersPage() {
       {/* 👥 Users Table */}
       {loading ? (
         <div className="flex justify-center items-center py-20">
-          <span className="animate-spin rounded-full h-8 w-8 border-2 border-amber-500 border-t-transparent"></span>
+          <span className="animate-spin rounded-full h-8 w-8 border-2 border-primary border-t-transparent"></span>
         </div>
       ) : users.length === 0 ? (
-        <div className="text-center py-16 bg-slate-900/20 border border-slate-800 rounded-2xl">
-          <p className="text-slate-400 text-lg">No users found matching the criteria.</p>
+        <div className="text-center py-16 bg-surface-container-lowest border border-outline-variant rounded-2xl">
+          <p className="text-on-surface-variant text-lg">
+            No users found matching the criteria.
+          </p>
         </div>
       ) : (
-        <div className="overflow-x-auto border border-slate-800 bg-slate-900/40 backdrop-blur-md rounded-2xl shadow-xl">
+        <div className="overflow-x-auto border border-outline-variant bg-surface-container-lowest rounded-2xl ">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-800 bg-slate-950/50 text-slate-400 text-xs font-bold uppercase tracking-wider">
+              <tr className="border-b border-outline-variant bg-surface-container-low text-on-surface-variant text-xs font-semibold ">
                 <th className="p-4 sm:p-5">User Info</th>
                 <th className="p-4">Role</th>
                 <th className="p-4">Status</th>
@@ -190,14 +192,14 @@ export default function AdminUsersPage() {
                 <th className="p-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60 text-sm">
+            <tbody className="divide-y divide-outline-variant/60 text-sm">
               {users.map((user) => (
                 <tr
                   key={user._id}
-                  className="hover:bg-slate-800/30 transition-colors"
+                  className="hover:bg-surface-container-high transition-colors"
                 >
                   <td className="p-4 sm:p-5 flex items-center gap-4">
-                    <div className="w-10 h-10 relative rounded-full border border-slate-700 overflow-hidden shrink-0 bg-slate-800 flex items-center justify-center font-bold text-slate-400">
+                    <div className="w-10 h-10 relative rounded-full border border-outline-variant overflow-hidden shrink-0 bg-surface-container-high flex items-center justify-center font-semibold text-on-surface-variant">
                       {user.image ? (
                         <Image
                           src={user.image}
@@ -211,19 +213,19 @@ export default function AdminUsersPage() {
                       )}
                     </div>
                     <div>
-                      <div className="font-semibold text-slate-200">
+                      <div className="font-semibold text-on-surface">
                         {user.name}
                       </div>
-                      <div className="text-xs text-slate-500">{user.email}</div>
+                      <div className="text-xs text-outline">{user.email}</div>
                     </div>
                   </td>
 
                   <td className="p-4">
                     <span
-                      className={`px-2.5 py-1 text-xs rounded-full border font-bold uppercase ${
+                      className={`px-2.5 py-1 text-xs rounded-full border font-semibold ${
                         user.role === "seller"
                           ? "bg-teal-500/10 text-teal-400 border-teal-500/20"
-                          : "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+                          : "bg-primary/10 text-primary border-primary/20"
                       }`}
                     >
                       {user.role}
@@ -232,17 +234,17 @@ export default function AdminUsersPage() {
 
                   <td className="p-4">
                     <span
-                      className={`px-2.5 py-1 text-xs rounded-full border font-bold ${
+                      className={`px-2.5 py-1 text-xs rounded-full border font-semibold ${
                         user.status === "blocked"
-                          ? "bg-rose-500/10 text-rose-400 border-rose-500/20"
-                          : "bg-cyan-500/10 text-cyan-400 border-cyan-500/20"
+                          ? "bg-error/10 text-error border-error/20"
+                          : "bg-primary/10 text-primary border-primary/20"
                       }`}
                     >
                       {user.status === "blocked" ? "Blocked" : "Active"}
                     </span>
                   </td>
 
-                  <td className="p-4 text-slate-400 font-mono text-xs">
+                  <td className="p-4 text-on-surface-variant tabular-nums text-xs">
                     {user.createdAt
                       ? new Date(user.createdAt).toLocaleDateString()
                       : "N/A"}
@@ -251,25 +253,36 @@ export default function AdminUsersPage() {
                   <td className="p-4 text-right">
                     <div className="flex justify-end gap-2">
                       <button
-                        onClick={() => handleStatusToggle(user._id, user.status)}
-                        className={`p-2 rounded-lg border border-transparent transition-all ${
+                        onClick={() =>
+                          handleStatusToggle(user._id, user.status)
+                        }
+                        className={`p-2 rounded-lg border border-transparent transition-colors ${
                           user.status === "blocked"
-                            ? "text-emerald-400 hover:bg-emerald-500/10 hover:border-emerald-500/20"
-                            : "text-amber-400 hover:bg-amber-500/10 hover:border-amber-500/20"
+                            ? "text-primary hover:bg-primary/10 hover:border-primary/20"
+                            : "text-on-surface-variant hover:bg-surface-container-high hover:border-outline-variant"
                         }`}
-                        title={user.status === "blocked" ? "Unblock User" : "Block User"}
+                        title={
+                          user.status === "blocked"
+                            ? "Unblock User"
+                            : "Block User"
+                        }
                       >
                         <FontAwesomeIcon
-                          icon={user.status === "blocked" ? faCheckCircle : faBan}
+                          icon={
+                            user.status === "blocked" ? faCheckCircle : faBan
+                          }
                           className="w-4 h-4"
                         />
                       </button>
                       <button
                         onClick={() => handleDelete(user._id)}
-                        className="p-2 text-rose-400 hover:bg-rose-500/10 border border-transparent hover:border-rose-500/20 rounded-lg transition-all"
+                        className="p-2 text-error hover:bg-error/10 border border-transparent hover:border-error/20 rounded-lg transition-colors"
                         title="Delete User"
                       >
-                        <FontAwesomeIcon icon={faTrashCan} className="w-4 h-4" />
+                        <FontAwesomeIcon
+                          icon={faTrashCan}
+                          className="w-4 h-4"
+                        />
                       </button>
                     </div>
                   </td>

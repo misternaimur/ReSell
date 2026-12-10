@@ -16,7 +16,7 @@ const buildFallbackResponse = (path, error) => ({
   success: false,
   message: "Unable to connect to the server right now. Please try again later.",
   path,
-  error: error?.message ||  "Unknown error",
+  error: error?.message || "Unknown error",
 });
 
 const isProtectedAuthPath = (path) =>
@@ -126,7 +126,10 @@ export const serverMutation = async (path, method, data) => {
     const res = await executeRequest(path, options);
     if (!res.ok) {
       if (res.status === 401) clearAuthToken();
-      return { success: false, message: (await res.text()) || "Request failed" };
+      return {
+        success: false,
+        message: (await res.text()) || "Request failed",
+      };
     }
     return await res.json().catch(() => ({}));
   } catch (error) {
@@ -138,7 +141,7 @@ export const serverMutation = async (path, method, data) => {
 export const serverFetch = async (path, requireAuth = false) => {
   try {
     const authHeaders = requireAuth ? await getAuthHeaders() : {};
-    
+
     const res = await executeRequest(path, {
       cache: "no-store",
       credentials: "include",
@@ -147,7 +150,10 @@ export const serverFetch = async (path, requireAuth = false) => {
 
     if (!res.ok) {
       if (res.status === 401) clearAuthToken();
-      return { success: false, message: (await res.text()) || "Request failed" };
+      return {
+        success: false,
+        message: (await res.text()) || "Request failed",
+      };
     }
     return await res.json().catch(() => ({}));
   } catch (error) {

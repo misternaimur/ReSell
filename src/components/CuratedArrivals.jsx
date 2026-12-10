@@ -5,7 +5,6 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { motion } from "motion/react";
 import { Button } from "@heroui/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -23,14 +22,12 @@ import {
 const getConditionStyle = (condition) => {
   switch (condition?.toLowerCase()) {
     case "pristine":
-      return "bg-primary/10 text-primary border border-primary/20";
     case "like new":
-      return "bg-secondary-container/20 text-secondary-container border border-secondary-container/30";
+      return "bg-primary/10 text-primary border border-primary/20";
     case "refurbished":
-      return "bg-tertiary-container/20 text-on-tertiary-container border border-tertiary-container/30";
     case "good":
     default:
-      return "bg-outline-variant/30 text-outline border border-outline-variant/40";
+      return "bg-surface-container-high text-on-surface-variant border border-outline-variant";
   }
 };
 
@@ -137,18 +134,18 @@ export default function CuratedArrivals() {
         {/* Header */}
         <div className="flex justify-between items-end mb-10 md:mb-14">
           <div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-on-surface font-display">
-              Curated <span className="text-primary">Arrivals</span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-on-surface font-display">
+              New arrivals
             </h2>
-            <p className="text-sm text-on-surface-variant mt-2 font-sans">
-              Handpicked premium products just for you
+            <p className="mt-2 font-sans text-sm text-on-surface-variant">
+              The latest listings from verified sellers
             </p>
           </div>
           <button
             onClick={() => router.push("/products")}
             className="hidden sm:flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary/90 transition-colors font-sans cursor-pointer bg-transparent border-none"
           >
-            View All <FontAwesomeIcon icon={faArrowRight} className="w-3 h-3" />
+            View all <FontAwesomeIcon icon={faArrowRight} className="w-3 h-3" />
           </button>
         </div>
 
@@ -181,14 +178,7 @@ export default function CuratedArrivals() {
                 onClick={() => router.push(`/products/${product._id}`)}
                 className="block h-full"
               >
-                <motion.article
-                  whileHover={{
-                    y: -6,
-                    boxShadow: "0 16px 32px -12px rgba(0,0,0,0.08)",
-                  }}
-                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                  className="group bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/30 flex flex-col h-full cursor-pointer hover:border-primary/30 transition-colors"
-                >
+                <article className="group bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/30 flex flex-col h-full cursor-pointer hover:border-primary/30 transition-colors">
                   {/* Image */}
                   <div className="relative aspect-[4/3] w-full bg-surface-container-high overflow-hidden">
                     {product.image || product.images?.[0] ? (
@@ -197,7 +187,7 @@ export default function CuratedArrivals() {
                         alt={product.title}
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="object-cover"
                       />
                     ) : (
                       <div className="w-full h-full bg-surface-container-high flex items-center justify-center text-outline text-xs">
@@ -206,7 +196,7 @@ export default function CuratedArrivals() {
                     )}
 
                     <span
-                      className={`absolute top-3 left-3 text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider z-10 ${getConditionStyle(product.condition)}`}
+                      className={`absolute top-3 left-3 text-xs font-semibold px-2.5 py-1 rounded-md z-10 ${getConditionStyle(product.condition)}`}
                     >
                       {product.condition || "Available"}
                     </span>
@@ -214,10 +204,10 @@ export default function CuratedArrivals() {
                     <button
                       onClick={(e) => handleToggleWishlist(e, product)}
                       disabled={wishlistLoadingId === product._id}
-                      className={`absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer z-10 ${
+                      className={`absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center transition-colors duration-200 cursor-pointer z-10 ${
                         wishlistMap[product._id]
                           ? "bg-primary text-on-primary"
-                          : "bg-surface-container-lowest/80 text-on-surface-variant hover:bg-primary hover:text-on-primary"
+                          : "bg-surface-container-lowest/80 text-on-primary-variant hover:bg-primary hover:text-on-primary"
                       }`}
                     >
                       <FontAwesomeIcon icon={faHeart} className="w-3.5 h-3.5" />
@@ -227,7 +217,7 @@ export default function CuratedArrivals() {
                   {/* Info */}
                   <div className="p-4 flex flex-col grow justify-between">
                     <div className="space-y-1">
-                      <h3 className="text-sm font-bold text-on-surface line-clamp-1 group-hover:text-primary transition-colors font-sans">
+                      <h3 className="text-sm font-semibold text-on-surface line-clamp-1 group-hover:text-primary transition-colors font-sans">
                         {product.title}
                       </h3>
                       <p className="text-xs text-outline font-sans">
@@ -235,7 +225,7 @@ export default function CuratedArrivals() {
                       </p>
                     </div>
                     <div className="flex justify-between items-center mt-3">
-                      <span className="text-lg font-extrabold text-primary font-display">
+                      <span className="text-lg font-semibold text-primary font-display">
                         ৳{product.price?.toLocaleString()}
                       </span>
                       <div className="flex items-center gap-1.5">
@@ -249,7 +239,7 @@ export default function CuratedArrivals() {
                       </div>
                     </div>
                   </div>
-                </motion.article>
+                </article>
               </div>
             ))}
           </div>

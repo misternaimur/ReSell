@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -17,25 +16,24 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-outline-variant bg-surface text-on-surface">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12 py-16">
-        {/* TOP SECTION: GRID MATRIX */}
+      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-12">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           {/* BRAND COLUMN */}
           <div className="space-y-6">
             <Link href="/" className="flex items-center gap-3 no-underline">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-on-primary shadow-[0_4px_16px_rgba(0,0,0,0.06)]">
-                <span className="text-base font-bold tracking-tight font-display">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-on-primary">
+                <span className="font-display text-base font-semibold tracking-tight">
                   N
                 </span>
               </div>
-              <span className="text-lg font-semibold tracking-tight text-on-surface font-display">
+              <span className="font-display text-lg font-semibold tracking-tight text-on-surface">
                 NaiSell
               </span>
             </Link>
 
-            <p className="max-w-xs text-sm leading-7 text-on-surface-variant font-sans">
-              The premium second-hand marketplace. Built for sustainable
-              circular living with verified trust.
+            <p className="max-w-xs font-sans text-sm leading-7 text-on-surface-variant">
+              A marketplace for second-hand goods, built around verified sellers
+              and keeping useful things in use.
             </p>
 
             <div className="flex items-center gap-3 pt-2">
@@ -43,7 +41,7 @@ export default function Footer() {
                 as={Link}
                 href="#"
                 aria-label="Facebook"
-                className="flex h-10 w-10 items-center justify-center rounded-[8px] border border-outline-variant bg-surface-container-lowest text-on-surface-variant transition-all duration-200 hover:border-primary hover:text-primary hover:scale-[1.02]"
+                className="flex h-10 w-10 items-center justify-center rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface-variant transition-colors duration-200 hover:border-primary hover:text-primary"
               >
                 <LogoFacebook className="h-4 w-4" />
               </HeroLink>
@@ -51,7 +49,7 @@ export default function Footer() {
               <Link
                 href="#"
                 aria-label="GitHub"
-                className="flex h-10 w-10 items-center justify-center rounded-[8px] border border-outline-variant bg-surface-container-lowest text-on-surface-variant transition-all duration-200 hover:border-primary hover:text-primary hover:scale-[1.02]"
+                className="flex h-10 w-10 items-center justify-center rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface-variant transition-colors duration-200 hover:border-primary hover:text-primary"
               >
                 <LogoGithub className="h-4 w-4" />
               </Link>
@@ -59,7 +57,7 @@ export default function Footer() {
               <Link
                 href="#"
                 aria-label="LinkedIn"
-                className="flex h-10 w-10 items-center justify-center rounded-[8px] border border-outline-variant bg-surface-container-lowest text-on-surface-variant transition-all duration-200 hover:border-primary hover:text-primary hover:scale-[1.02]"
+                className="flex h-10 w-10 items-center justify-center rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface-variant transition-colors duration-200 hover:border-primary hover:text-primary"
               >
                 <LogoLinkedin className="h-4 w-4" />
               </Link>
@@ -68,16 +66,16 @@ export default function Footer() {
 
           {/* MARKETPLACE LINKS */}
           <div>
-            <h3 className="mb-6 text-xs font-semibold tracking-wider uppercase text-on-surface font-sans">
+            <h3 className="mb-6 font-sans text-xs font-semibold text-on-surface">
               Marketplace
             </h3>
-            <ul className="space-y-3 text-sm text-on-surface-variant font-sans">
+            <ul className="space-y-3 font-sans text-sm text-on-surface-variant">
               <li>
                 <Link
                   href="/products"
                   className="transition-colors duration-200 hover:text-on-surface"
                 >
-                  Browse Products
+                  Browse products
                 </Link>
               </li>
               <li>
@@ -93,7 +91,7 @@ export default function Footer() {
                   href="/verification"
                   className="transition-colors duration-200 hover:text-on-surface"
                 >
-                  Trust & Safety
+                  Trust &amp; safety
                 </Link>
               </li>
             </ul>
@@ -101,16 +99,16 @@ export default function Footer() {
 
           {/* NAVIGATION LINKS */}
           <div>
-            <h3 className="mb-6 text-xs font-semibold tracking-wider uppercase text-on-surface font-sans">
+            <h3 className="mb-6 font-sans text-xs font-semibold text-on-surface">
               Navigation
             </h3>
-            <ul className="space-y-3 text-sm text-on-surface-variant font-sans">
+            <ul className="space-y-3 font-sans text-sm text-on-surface-variant">
               <li>
                 <Link
                   href="/help"
                   className="transition-colors duration-200 hover:text-on-surface"
                 >
-                  Help Center
+                  Help center
                 </Link>
               </li>
               <li>
@@ -118,7 +116,7 @@ export default function Footer() {
                   href="/register"
                   className="transition-colors duration-200 hover:text-on-surface"
                 >
-                  Become a Seller
+                  Become a seller
                 </Link>
               </li>
               <li>
@@ -126,18 +124,18 @@ export default function Footer() {
                   href="/contact"
                   className="transition-colors duration-200 hover:text-on-surface"
                 >
-                  Contact Support
+                  Contact support
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* CONTACT STRUCTURAL INFO */}
+          {/* CONTACT INFO */}
           <div>
-            <h3 className="mb-6 text-xs font-semibold tracking-wider uppercase text-on-surface font-sans">
+            <h3 className="mb-6 font-sans text-xs font-semibold text-on-surface">
               Contact
             </h3>
-            <ul className="space-y-3 text-sm text-on-surface-variant font-sans">
+            <ul className="space-y-3 font-sans text-sm text-on-surface-variant">
               <li className="flex items-center gap-2">
                 <Envelope className="h-4 w-4 text-primary" /> hello@naisell.com
               </li>
@@ -151,23 +149,21 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* BOTTOM LEGAL METADATA BAR */}
-        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-outline-variant pt-8 text-xs text-on-surface-variant md:flex-row">
-          <p className="font-sans">
-            Copyright {currentYear} — NaiSell. All rights reserved.
-          </p>
-          <div className="flex items-center gap-6 font-sans">
+        {/* BOTTOM LEGAL BAR */}
+        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-outline-variant pt-8 font-sans text-xs text-on-surface-variant md:flex-row">
+          <p>Copyright {currentYear} — NaiSell. All rights reserved.</p>
+          <div className="flex items-center gap-6">
             <Link
               href="/terms"
               className="transition-colors duration-200 hover:text-on-surface"
             >
-              Terms of Service
+              Terms of service
             </Link>
             <Link
               href="/privacy"
               className="transition-colors duration-200 hover:text-on-surface"
             >
-              Privacy Guidelines
+              Privacy guidelines
             </Link>
           </div>
         </div>

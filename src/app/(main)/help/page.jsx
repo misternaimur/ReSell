@@ -24,15 +24,15 @@ const faqs = [
 
 export default function HelpPage() {
   return (
-    <div className="min-h-screen bg-[#080c18] px-4 py-16 text-white sm:px-8 lg:px-16">
-      <div className="mx-auto max-w-5xl rounded-3xl border border-slate-800 bg-slate-900/40 p-8 shadow-2xl backdrop-blur-md sm:p-12">
-        <p className="text-sm font-semibold uppercase tracking-[0.3em] text-cyan-400">
-          Help Center
+    <div className="min-h-screen bg-background px-4 py-16 text-on-surface sm:px-8 lg:px-16">
+      <div className="mx-auto max-w-5xl rounded-2xl border border-outline-variant bg-surface-container-lowest p-8 sm:p-12">
+        <p className="font-sans text-sm font-medium text-primary">
+          Help center
         </p>
-        <h1 className="mt-3 text-4xl font-black sm:text-5xl">
+        <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
           Frequently asked questions
         </h1>
-        <p className="mt-5 text-lg leading-8 text-slate-400">
+        <p className="mt-5 text-lg leading-8 text-on-surface-variant">
           Everything you need to know about shopping, selling, and managing your
           account.
         </p>
@@ -41,12 +41,12 @@ export default function HelpPage() {
           {faqs.map((faq) => (
             <details
               key={faq.question}
-              className="rounded-2xl border border-slate-800 bg-slate-950/60 p-5"
+              className="rounded-2xl border border-outline-variant bg-surface-container-low p-5"
             >
-              <summary className="cursor-pointer text-lg font-semibold text-white">
+              <summary className="cursor-pointer text-lg font-semibold text-on-surface">
                 {faq.question}
               </summary>
-              <p className="mt-3 text-sm leading-7 text-slate-400">
+              <p className="mt-3 text-sm leading-7 text-on-surface-variant">
                 {faq.answer}
               </p>
             </details>
@@ -56,7 +56,7 @@ export default function HelpPage() {
         <div className="mt-10">
           <Link
             href="/contact"
-            className="rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+            className="rounded-lg bg-primary px-5 py-2.5 font-sans text-sm font-semibold text-on-primary transition-colors hover:bg-primary/90"
           >
             Contact Support
           </Link>

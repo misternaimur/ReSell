@@ -6,7 +6,6 @@ import React, { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "motion/react";
 import { Button } from "@heroui/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -22,14 +21,12 @@ import { getAuthHeaders } from "@/lib/api/server";
 const getConditionStyle = (condition) => {
   switch (condition?.toLowerCase()) {
     case "pristine":
-      return "bg-primary/10 text-primary border border-primary/20";
     case "like new":
-      return "bg-secondary-container/20 text-secondary-container border border-secondary-container/30";
+      return "bg-primary/10 text-primary border border-primary/20";
     case "refurbished":
-      return "bg-tertiary-container/20 text-on-tertiary-container border border-tertiary-container/30";
     case "good":
     default:
-      return "bg-outline-variant/30 text-outline border border-outline-variant/40";
+      return "bg-surface-container-high text-on-surface-variant border border-outline-variant";
   }
 };
 
@@ -165,7 +162,7 @@ export default function ProductDetailsPage() {
     return (
       <div className="min-h-screen bg-surface flex items-center justify-center">
         <div className="text-center space-y-4">
-          <h2 className="text-2xl font-bold text-on-surface font-display">
+          <h2 className="text-2xl font-semibold text-on-surface font-display">
             Product Not Found
           </h2>
           <p className="text-on-surface-variant font-sans">
@@ -195,12 +192,7 @@ export default function ProductDetailsPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
           {/* Images */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-            className="space-y-4"
-          >
+          <div className="space-y-4">
             {/* Main Image */}
             <div className="aspect-square rounded-2xl overflow-hidden border border-outline-variant/30 bg-surface-container-lowest relative">
               {product.images?.[selectedImage] && (
@@ -239,18 +231,13 @@ export default function ProductDetailsPage() {
                 ))}
               </div>
             )}
-          </motion.div>
+          </div>
 
           {/* Details */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="space-y-6"
-          >
+          <div className="space-y-6">
             {/* Category & Condition */}
             <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold text-outline uppercase tracking-wider font-sans">
+              <span className="text-xs font-semibold text-outline font-sans">
                 {product.category}
               </span>
               <span className="text-outline">·</span>
@@ -262,13 +249,13 @@ export default function ProductDetailsPage() {
             </div>
 
             {/* Title */}
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-on-surface font-display">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-on-surface font-display">
               {product.title}
             </h1>
 
             {/* Price */}
             <div className="flex items-baseline gap-2">
-              <span className="text-3xl sm:text-4xl font-extrabold text-primary font-display">
+              <span className="text-3xl sm:text-4xl font-semibold text-primary font-display">
                 ৳{product.price?.toLocaleString()}
               </span>
             </div>
@@ -283,11 +270,11 @@ export default function ProductDetailsPage() {
                   />
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-on-surface font-sans">
+                  <p className="text-sm font-semibold text-on-surface font-sans">
                     {product.sellerInfo.name}
                   </p>
                   <p className="text-xs text-outline font-sans">
-                    Verified Seller
+                    Verified seller
                   </p>
                 </div>
               </div>
@@ -295,7 +282,7 @@ export default function ProductDetailsPage() {
 
             {/* Description */}
             <div className="space-y-2">
-              <h3 className="text-sm font-bold text-on-surface uppercase tracking-wider font-sans">
+              <h3 className="text-sm font-semibold text-on-surface font-sans">
                 Description
               </h3>
               <p className="text-sm text-on-surface-variant leading-relaxed font-sans">
@@ -315,14 +302,14 @@ export default function ProductDetailsPage() {
             <div className="flex flex-wrap gap-3 pt-4">
               <Button
                 onClick={handleBuyNow}
-                className="bg-primary text-on-primary font-semibold px-8 h-12 rounded-2xl shadow-sm hover:bg-primary/95 transition-all font-sans flex-1 sm:flex-none"
+                className="h-12 flex-1 rounded-lg bg-primary px-8 font-sans font-semibold text-on-primary transition-colors hover:bg-primary/90 sm:flex-none"
               >
-                Buy Now
+                Buy now
               </Button>
               <Button
                 onClick={handleWishlist}
                 variant="bordered"
-                className={`border-outline font-semibold px-6 h-12 rounded-2xl transition-all font-sans ${
+                className={`h-12 rounded-lg border-outline px-6 font-sans font-semibold transition-colors ${
                   wishlisted
                     ? "bg-primary/10 text-primary border-primary"
                     : "text-on-surface-variant hover:bg-on-surface/5"
@@ -337,12 +324,12 @@ export default function ProductDetailsPage() {
                 </span>
               </Button>
             </div>
-          </motion.div>
+          </div>
         </div>
 
         {/* Reviews Section */}
         <div className="mt-12 space-y-6">
-          <h2 className="text-xl font-bold text-on-surface font-display">
+          <h2 className="text-xl font-semibold text-on-surface font-display">
             Reviews ({reviews.length})
           </h2>
 
@@ -350,7 +337,7 @@ export default function ProductDetailsPage() {
           {session && (
             <div className="bg-surface-container-lowest rounded-2xl border border-outline-variant/30 p-5 space-y-4">
               <div className="flex items-center gap-2">
-                <span className="text-sm font-bold text-on-surface font-sans">
+                <span className="text-sm font-semibold text-on-surface font-sans">
                   Your Rating:
                 </span>
                 {[1, 2, 3, 4, 5].map((star) => (
@@ -363,7 +350,7 @@ export default function ProductDetailsPage() {
                   >
                     <FontAwesomeIcon
                       icon={faStar}
-                      className={`w-5 h-5 ${star <= newReview.rating ? "text-secondary-container" : "text-outline-variant"}`}
+                      className={`w-5 h-5 ${star <= newReview.rating ? "text-primary" : "text-outline-variant"}`}
                     />
                   </button>
                 ))}
@@ -375,12 +362,12 @@ export default function ProductDetailsPage() {
                 }
                 placeholder="Write your review..."
                 rows={3}
-                className="w-full px-4 py-3 rounded-2xl border border-outline-variant/40 bg-surface text-on-surface text-sm font-sans focus:outline-none focus:border-primary transition resize-none"
+                className="w-full resize-none rounded-lg border border-outline-variant/40 bg-surface px-4 py-3 font-sans text-sm text-on-surface transition-colors focus:border-primary focus:outline-none"
               />
               <Button
                 onClick={handleSubmitReview}
                 disabled={submittingReview || !newReview.comment.trim()}
-                className="bg-primary text-on-primary font-semibold px-6 h-10 rounded-2xl text-sm font-sans"
+                className="h-10 rounded-lg bg-primary px-6 font-sans text-sm font-semibold text-on-primary transition-colors hover:bg-primary/90"
               >
                 {submittingReview ? "Submitting..." : "Submit Review"}
               </Button>
@@ -401,7 +388,7 @@ export default function ProductDetailsPage() {
                 >
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-bold text-on-surface font-sans">
+                      <span className="text-sm font-semibold text-on-surface font-sans">
                         {review.reviewerInfo?.name || "User"}
                       </span>
                       <div className="flex gap-0.5">
@@ -409,7 +396,7 @@ export default function ProductDetailsPage() {
                           <FontAwesomeIcon
                             key={s}
                             icon={faStar}
-                            className={`w-3 h-3 ${s <= (review.rating || 5) ? "text-secondary-container" : "text-outline-variant"}`}
+                            className={`w-3 h-3 ${s <= (review.rating || 5) ? "text-primary" : "text-outline-variant"}`}
                           />
                         ))}
                       </div>

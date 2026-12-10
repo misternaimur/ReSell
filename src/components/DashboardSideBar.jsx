@@ -40,7 +40,6 @@ const DashboardSideBar = () => {
     }
   };
 
-  // ১. Buyer Menu Items
   const buyerMenu = [
     {
       key: "overview",
@@ -50,7 +49,7 @@ const DashboardSideBar = () => {
     },
     {
       key: "orders",
-      label: "My Orders",
+      label: "My orders",
       icon: FaShoppingBag,
       href: "/dashboard/buyer/orders",
     },
@@ -62,19 +61,18 @@ const DashboardSideBar = () => {
     },
     {
       key: "payments",
-      label: "Payment History",
+      label: "Payment history",
       icon: FaHistory,
       href: "/dashboard/buyer/payments",
     },
     {
       key: "profile",
-      label: "Profile Management",
+      label: "Profile management",
       icon: FaUser,
       href: "/dashboard/buyer/profile",
     },
   ];
 
-  // ২. Seller Menu Items
   const sellerMenu = [
     {
       key: "overview",
@@ -84,31 +82,30 @@ const DashboardSideBar = () => {
     },
     {
       key: "add-product",
-      label: "Add Product",
+      label: "Add product",
       icon: FaPlusSquare,
       href: "/dashboard/seller/addproducts",
     },
     {
       key: "my-products",
-      label: "My Products",
+      label: "My products",
       icon: FaBoxes,
       href: "/dashboard/seller/myproducts",
     },
     {
       key: "manage-orders",
-      label: "Manage Orders",
+      label: "Manage orders",
       icon: FaClipboardList,
       href: "/dashboard/seller/manageorders",
     },
     {
       key: "analytics",
-      label: "Sales Analytics",
+      label: "Sales analytics",
       icon: FaChartBar,
       href: "/dashboard/seller/analytics",
     },
   ];
 
-  // ৩. Admin Menu Items
   const adminMenu = [
     {
       key: "overview",
@@ -118,106 +115,91 @@ const DashboardSideBar = () => {
     },
     {
       key: "users",
-      label: "Manage Users",
+      label: "Manage users",
       icon: FaUsers,
       href: "/dashboard/admin/users",
     },
     {
       key: "products",
-      label: "Manage Products",
+      label: "Manage products",
       icon: FaCheckCircle,
       href: "/dashboard/admin/products",
     },
     {
       key: "orders",
-      label: "Manage Orders",
+      label: "Manage orders",
       icon: FaClipboardList,
       href: "/dashboard/admin/orders",
     },
     {
       key: "analytics",
-      label: "Platform Analytics",
+      label: "Platform analytics",
       icon: FaChartBar,
       href: "/dashboard/admin/analytics",
     },
   ];
 
-  // Better-Auth এর অতিরিক্ত ফিল্ড 'role' থেকে ডাইনামিকালি রোল রিড করা হচ্ছে
   const role = isPending ? null : session?.user?.role?.toLowerCase() || "buyer";
 
-  // রোল অনুযায়ী মেনু ফিল্টার
   const menuItems =
-    role === "admin" ? adminMenu : role === "seller" ? sellerMenu : role === "buyer" ? buyerMenu : [];
+    role === "admin"
+      ? adminMenu
+      : role === "seller"
+        ? sellerMenu
+        : role === "buyer"
+          ? buyerMenu
+          : [];
 
-  // ব্যাকগ্রাউন্ড থিম (থিম ভেরিয়েবল অনুযায়ী আপডেট করা হয়েছে)
   const activeTheme =
     role === "admin"
       ? "text-secondary bg-secondary/15 border-secondary/30"
-      : role === "seller"
-        ? "text-primary bg-primary/15 border-primary/30"
-        : "text-primary bg-primary/15 border-primary/30";
+      : "text-primary bg-primary/15 border-primary/30";
 
-  // আইকন ব্যাকগ্রাউন্ড থিম
   const activeIconTheme =
     role === "admin"
       ? "bg-secondary text-on-secondary"
-      : role === "seller"
-        ? "bg-primary text-on-primary"
-        : "bg-primary text-on-primary";
+      : "bg-primary text-on-primary";
 
-  // ইন্ডিকেটর ডট কালার
-  const activeDotTheme =
-    role === "admin"
-      ? "bg-secondary"
-      : role === "seller"
-        ? "bg-primary"
-        : "bg-primary";
-
-  // ব্যাজ কালার
   const roleBadgeColor =
     role === "admin"
       ? "text-secondary bg-secondary/10 border-secondary/20"
-      : role === "seller"
-        ? "text-primary bg-primary/10 border-primary/20"
-        : "text-primary bg-primary/10 border-primary/20";
+      : "text-primary bg-primary/10 border-primary/20";
 
   return (
-    <aside className="w-64 h-screen border-r border-outline-variant shrink-0 sticky top-0">
-      <div className="h-full flex flex-col bg-surface-container-low">
-        {/* Brand / Title */}
-        <div className="px-6 py-5 border-b border-outline-variant/60 flex items-center gap-2">
-          <div className="h-7 w-7 rounded-lg bg-gradient-to-tr from-primary to-primary-container flex items-center justify-center text-on-primary text-sm font-black">
+    <aside className="sticky top-0 h-screen w-64 shrink-0 border-r border-outline-variant">
+      <div className="flex h-full flex-col bg-surface-container-low">
+        <div className="flex items-center gap-2 border-b border-outline-variant/60 px-6 py-5">
+          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-sm font-semibold text-on-primary">
             N
           </div>
-          <span className="font-black text-lg tracking-tight text-on-surface">
+          <span className="font-display text-lg font-semibold tracking-tight text-on-surface">
             NaiSell <span className="text-primary">Hub</span>
           </span>
         </div>
 
-        {/* User Profile Section */}
-        <div className="px-5 py-4 border-b border-outline-variant/60">
-          <div className="flex items-center gap-3 bg-surface-container-high/40 p-2 rounded-xl border border-outline-variant/40">
+        <div className="border-b border-outline-variant/60 px-5 py-4">
+          <div className="flex items-center gap-3 rounded-xl border border-outline-variant/40 bg-surface-container-high/40 p-2">
             {session?.user?.image ? (
               <Image
                 src={session.user.image}
                 alt="Profile"
                 width={36}
                 height={36}
-                className="rounded-lg object-cover border border-outline-variant"
+                className="rounded-lg border border-outline-variant object-cover"
               />
             ) : (
-              <div className="h-9 w-9 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant text-sm font-bold border border-outline-variant">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-outline-variant bg-surface-container-high text-sm font-semibold text-on-surface-variant">
                 {session?.user?.name ? session.user.name[0].toUpperCase() : "U"}
               </div>
             )}
             <div className="overflow-hidden grow">
-              <p className="text-on-surface text-sm font-bold truncate leading-tight">
+              <p className="truncate text-sm font-semibold leading-tight text-on-surface">
                 {isPending
                   ? "Loading..."
-                  : session?.user?.name || "Anonymous User"}
+                  : session?.user?.name || "Anonymous user"}
               </p>
               <span
-                className={`inline-block text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border mt-1 ${roleBadgeColor}`}
+                className={`mt-1 inline-block rounded border px-2 py-0.5 text-[11px] font-semibold ${roleBadgeColor}`}
               >
                 {role}
               </span>
@@ -225,13 +207,11 @@ const DashboardSideBar = () => {
           </div>
         </div>
 
-        {/* Dynamic Navigation Menu */}
-        <nav className="grow overflow-y-auto px-3 py-4 space-y-1 custom-scrollbar">
-          <p className="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest px-3 pb-2">
-            {role} Menu
+        <nav className="grow space-y-1 overflow-y-auto px-3 py-4">
+          <p className="px-3 pb-2 font-sans text-xs font-semibold text-on-surface-variant">
+            {role} menu
           </p>
           {menuItems?.map(({ key, label, icon: Icon, href }) => {
-            // নিখুঁত রাউটিং ম্যাচিং
             const isActive =
               href === `/dashboard/${role}`
                 ? pathname === href
@@ -241,15 +221,17 @@ const DashboardSideBar = () => {
               <Link
                 key={key}
                 href={href}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ${
+                className={`flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 font-sans text-xs font-semibold transition-colors duration-200 ${
                   isActive
                     ? activeTheme
-                    : "text-on-surface-variant hover:text-on-surface hover:bg-on-surface/5 border border-transparent"
+                    : "border border-transparent text-on-surface-variant hover:bg-on-surface/5 hover:text-on-surface"
                 }`}
               >
                 <span
-                  className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
-                    isActive ? activeIconTheme : "bg-surface-container-high text-on-surface-variant"
+                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                    isActive
+                      ? activeIconTheme
+                      : "bg-surface-container-high text-on-surface-variant"
                   }`}
                 >
                   <Icon size={14} />
@@ -257,34 +239,31 @@ const DashboardSideBar = () => {
                 <span className="grow">{label}</span>
 
                 {isActive && (
-                  <span
-                    className={`w-1.5 h-1.5 rounded-full ${activeDotTheme} animate-pulse`}
-                  />
+                  <span className="h-1.5 w-1.5 rounded-full bg-primary" />
                 )}
               </Link>
             );
           })}
         </nav>
 
-        {/* Bottom Links (Home & Sign Out) */}
-        <div className="px-3 py-4 border-t border-outline-variant/60 space-y-1">
+        <div className="space-y-1 border-t border-outline-variant/60 px-3 py-4">
           <Link
             href="/"
-            className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-on-surface-variant hover:text-on-surface hover:bg-on-surface/5 border border-transparent transition-all duration-150"
+            className="flex w-full items-center gap-3 rounded-xl border border-transparent px-3 py-2 font-sans text-xs font-semibold text-on-surface-variant transition-colors duration-150 hover:bg-on-surface/5 hover:text-on-surface"
           >
-            <span className="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface-variant">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-surface-container text-on-surface-variant">
               <FaHome size={13} />
             </span>
-            Back to Site
+            Back to site
           </Link>
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold text-on-surface-variant hover:text-error hover:bg-error/5 border border-transparent transition-all duration-150 cursor-pointer"
+            className="flex w-full cursor-pointer items-center gap-3 rounded-xl border border-transparent px-3 py-2 font-sans text-xs font-semibold text-on-primary-variant transition-colors duration-150 hover:bg-error/5 hover:text-error"
           >
-            <span className="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface-variant">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-surface-container text-on-surface-variant">
               <FaSignOutAlt size={13} />
             </span>
-            Sign Out
+            Sign out
           </button>
         </div>
       </div>

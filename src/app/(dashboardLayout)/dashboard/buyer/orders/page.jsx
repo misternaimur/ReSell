@@ -105,70 +105,73 @@ const MyOrdersPage = () => {
     switch (status) {
       case "Pending":
         return {
-          bg: "bg-amber-500/10 text-amber-400 border-amber-500/20",
+          bg: "bg-surface-container-high text-on-surface-variant border-outline-variant",
           icon: <FaClock className="inline mr-1.5" />,
         };
       case "Accepted":
         return {
-          bg: "bg-blue-500/10 text-blue-400 border-blue-500/20",
+          bg: "bg-surface-container-high text-on-surface-variant border-outline-variant",
           icon: <FaCheckCircle className="inline mr-1.5" />,
         };
       case "Shipped":
         return {
-          bg: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20",
+          bg: "bg-primary/10 text-primary border-primary/20",
           icon: <FaTruck className="inline mr-1.5" />,
         };
       case "Delivered":
         return {
-          bg: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+          bg: "bg-primary/10 text-primary border-primary/20",
           icon: <FaCheckCircle className="inline mr-1.5" />,
         };
       case "Cancelled":
       case "Rejected":
         return {
-          bg: "bg-rose-500/10 text-rose-400 border-rose-500/20",
+          bg: "bg-error/10 text-error border-error/20",
           icon: <FaBan className="inline mr-1.5" />,
         };
       default:
         return {
-          bg: "bg-slate-500/10 text-slate-400 border-slate-500/20",
+          bg: "bg-surface-container-high text-on-surface-variant border-outline/20",
           icon: null,
         };
     }
   };
 
   return (
-    <div className="space-y-8 mt-6 pb-12 text-white max-w-6xl mx-auto px-4">
+    <div className="space-y-8 mt-6 pb-12 text-on-surface max-w-6xl mx-auto px-4">
       {/* 🎯 হেডিং সেকশন */}
       <DashboardHeading
-        title="My Orders"
+        title="My orders"
         description="Manage and track your purchased items, view real-time shipping status, or cancel items before dispatch."
       />
 
       {/* 📋 গ্লাস-মরফিজম টেবিল কন্টেইনার */}
-      <div className="bg-slate-900/30 backdrop-blur-md border border-slate-800/80 rounded-2xl shadow-2xl overflow-hidden">
+      <div className="bg-surface-container-lowest border border-outline-variant/80 rounded-2xl  overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-950/60 text-slate-400 text-xs font-bold uppercase tracking-wider border-b border-slate-800">
+              <tr className="bg-surface-container-low text-on-surface-variant text-xs font-semibold border-b border-outline-variant">
                 <th className="p-4 pl-6">Order ID</th>
                 <th className="p-4">Date</th>
-                <th className="p-4">Total Amount</th>
+                <th className="p-4">Total amount</th>
                 <th className="p-4">Status</th>
                 <th className="p-4 pr-6 text-center">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-900 text-sm">
+            <tbody className="divide-y divide-outline-variant text-sm">
               {loading ? (
                 <tr>
-                  <td colSpan="5" className="p-12 text-center text-slate-500">
-                    <span className="animate-spin rounded-full h-6 w-6 border-2 border-cyan-500 border-t-transparent inline-block mr-3 align-middle"></span>
+                  <td colSpan="5" className="p-12 text-center text-outline">
+                    <span className="animate-spin rounded-full h-6 w-6 border-2 border-primary border-t-transparent inline-block mr-3 align-middle"></span>
                     Loading your database orders...
                   </td>
                 </tr>
               ) : orders.length === 0 ? (
                 <tr>
-                  <td colSpan="5" className="p-12 text-center text-slate-400">
+                  <td
+                    colSpan="5"
+                    className="p-12 text-center text-on-surface-variant"
+                  >
                     No active orders found in your buyer account history. Start
                     shopping!
                   </td>
@@ -183,17 +186,17 @@ const MyOrdersPage = () => {
                   return (
                     <tr
                       key={currentId}
-                      className="hover:bg-slate-900/30 transition-colors group"
+                      className="hover:bg-surface-container-lowest transition-colors group"
                     >
-                      <td className="p-4 pl-6 font-mono text-cyan-400 text-xs">
+                      <td className="p-4 pl-6 tabular-nums text-primary text-xs">
                         #{currentId ? currentId.slice(-8).toUpperCase() : "N/A"}
                       </td>
-                      <td className="p-4 text-slate-300">
+                      <td className="p-4 text-on-surface-variant">
                         {order.orderDate
                           ? new Date(order.orderDate).toLocaleDateString()
                           : "N/A"}
                       </td>
-                      <td className="p-4 font-bold text-emerald-400">
+                      <td className="p-4 font-semibold text-primary">
                         ৳ {(order.totalAmount || order.price)?.toLocaleString()}
                       </td>
                       <td className="p-4">
@@ -209,8 +212,8 @@ const MyOrdersPage = () => {
                           {/* ডিটেইলস ভিউ বাটন */}
                           <button
                             onClick={() => handleViewDetails(order)}
-                            className="p-2 text-cyan-400 hover:bg-cyan-500/10 rounded-xl transition-all"
-                            title="View Details"
+                            className="p-2 text-primary hover:bg-primary/10 rounded-xl transition-colors"
+                            title="View details"
                           >
                             <FaEye size={16} />
                           </button>
@@ -221,10 +224,10 @@ const MyOrdersPage = () => {
                               isCancellable && handleCancelOrder(currentId)
                             }
                             disabled={!isCancellable || actionLoading}
-                            className={`p-2 rounded-xl transition-all ${
+                            className={`p-2 rounded-xl transition-colors ${
                               isCancellable
-                                ? "text-rose-500 hover:bg-rose-500/10 cursor-pointer"
-                                : "text-slate-700 cursor-not-allowed"
+                                ? "text-error hover:bg-error/10 cursor-pointer"
+                                : "text-outline cursor-not-allowed"
                             }`}
                             title={
                               isCancellable ? "Cancel Order" : "Cannot Cancel"
@@ -248,15 +251,15 @@ const MyOrdersPage = () => {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           {/* ব্যাকড্রপ লেয়ার */}
           <div
-            className="fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity"
+            className="fixed inset-0 bg-black/75 transition-opacity"
             onClick={() => setIsModalOpen(false)}
           />
 
           {/* মোডাল উইন্ডো কন্টেন্ট */}
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative z-10 text-white flex flex-col animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-surface-container-lowest border border-outline-variant rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto relative z-10 flex flex-col text-on-surface">
             {/* হেডার */}
-            <div className="p-5 border-b border-slate-800 flex items-center justify-between">
-              <div className="flex items-center gap-2 text-cyan-400 font-bold text-lg">
+            <div className="p-5 border-b border-outline-variant flex items-center justify-between">
+              <div className="flex items-center gap-2 text-primary font-semibold text-lg">
                 <FaShoppingBag />
                 <h3>
                   Order Details ( #
@@ -268,7 +271,7 @@ const MyOrdersPage = () => {
               </div>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition-all"
+                className="text-on-surface-variant hover:text-on-surface p-1 rounded-lg hover:bg-surface-container-high transition-colors"
               >
                 <FaTimes size={18} />
               </button>
@@ -277,11 +280,9 @@ const MyOrdersPage = () => {
             {/* মোডাল বডি */}
             <div className="p-6 space-y-6 overflow-y-auto custom-scrollbar">
               {/* স্ট্যাটাস ও পেমেন্ট */}
-              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-slate-950/40 p-4 rounded-xl border border-slate-800/80 gap-3">
+              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-surface-container-low p-4 rounded-xl border border-outline-variant/80 gap-3">
                 <div>
-                  <p className="text-xs text-slate-500 uppercase tracking-wider">
-                    Current Status
-                  </p>
+                  <p className="text-xs text-outline ">Current Status</p>
                   <div className="mt-1">
                     <span
                       className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border ${getStatusStyles(selectedOrder.status).bg}`}
@@ -292,11 +293,11 @@ const MyOrdersPage = () => {
                   </div>
                 </div>
                 <div>
-                  <p className="text-xs text-slate-500 uppercase tracking-wider text-left sm:text-right">
+                  <p className="text-xs text-outline text-left sm:text-right">
                     Payment Status
                   </p>
                   <p
-                    className={`text-sm font-bold mt-1 ${selectedOrder.paymentStatus === "Paid" ? "text-emerald-400" : "text-amber-500"}`}
+                    className={`text-sm font-semibold mt-1 ${selectedOrder.paymentStatus === "Paid" ? "text-primary" : "text-primary"}`}
                   >
                     {selectedOrder.paymentStatus || "Pending"}
                   </p>
@@ -305,7 +306,7 @@ const MyOrdersPage = () => {
 
               {/* প্রোডাক্ট লিস্ট */}
               <div className="space-y-3">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                <h4 className="text-xs font-semibold text-on-surface-variant">
                   Items Ordered
                 </h4>
                 <div className="space-y-2 max-h-52 overflow-y-auto pr-1">
@@ -313,28 +314,28 @@ const MyOrdersPage = () => {
                     selectedOrder.products.map((item, index) => (
                       <div
                         key={index}
-                        className="flex items-center justify-between p-3 bg-slate-950/20 border border-slate-800/40 rounded-xl gap-4"
+                        className="flex items-center justify-between p-3 bg-surface-container-low border border-outline-variant/40 rounded-xl gap-4"
                       >
                         <div className="flex items-center gap-3">
                           {(item.image || item.productImage) && (
                             <img
                               src={item.image || item.productImage}
                               alt={item.title || item.productTitle}
-                              className="w-12 h-12 object-cover rounded-lg border border-slate-800 flex-shrink-0"
+                              className="w-12 h-12 object-cover rounded-lg border border-outline-variant flex-shrink-0"
                             />
                           )}
                           <div>
-                            <p className="text-sm font-semibold text-slate-200 line-clamp-1">
+                            <p className="text-sm font-semibold text-on-surface line-clamp-1">
                               {item.title ||
                                 item.productTitle ||
                                 selectedOrder.productTitle}
                             </p>
-                            <p className="text-xs text-slate-500">
+                            <p className="text-xs text-outline">
                               Quantity: {item.quantity || 1}
                             </p>
                           </div>
                         </div>
-                        <p className="text-sm font-bold text-slate-300 flex-shrink-0">
+                        <p className="text-sm font-semibold text-on-surface-variant flex-shrink-0">
                           ৳{" "}
                           {(
                             item.price || selectedOrder.price
@@ -343,7 +344,7 @@ const MyOrdersPage = () => {
                       </div>
                     ))
                   ) : (
-                    <div className="flex items-center justify-between p-3 bg-slate-950/20 border border-slate-800/40 rounded-xl gap-4">
+                    <div className="flex items-center justify-between p-3 bg-surface-container-low border border-outline-variant/40 rounded-xl gap-4">
                       <div className="flex items-center gap-3">
                         {(selectedOrder.productImage ||
                           selectedOrder.image) && (
@@ -352,17 +353,17 @@ const MyOrdersPage = () => {
                               selectedOrder.productImage || selectedOrder.image
                             }
                             alt={selectedOrder.productTitle}
-                            className="w-12 h-12 object-cover rounded-lg border border-slate-800 flex-shrink-0"
+                            className="w-12 h-12 object-cover rounded-lg border border-outline-variant flex-shrink-0"
                           />
                         )}
                         <div>
-                          <p className="text-sm font-semibold text-slate-200 line-clamp-1">
+                          <p className="text-sm font-semibold text-on-surface line-clamp-1">
                             {selectedOrder.productTitle}
                           </p>
-                          <p className="text-xs text-slate-500">Quantity: 1</p>
+                          <p className="text-xs text-outline">Quantity: 1</p>
                         </div>
                       </div>
-                      <p className="text-sm font-bold text-slate-300 flex-shrink-0">
+                      <p className="text-sm font-semibold text-on-surface-variant flex-shrink-0">
                         ৳ {selectedOrder.price?.toLocaleString()}
                       </p>
                     </div>
@@ -371,31 +372,33 @@ const MyOrdersPage = () => {
               </div>
 
               {/* অ্যাড্রেস ও ট্রানজেকশন আইডি */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs bg-slate-950/20 p-4 rounded-xl border border-slate-800/30">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs bg-surface-container-low p-4 rounded-xl border border-outline-variant/30">
                 <div className="space-y-1">
-                  <p className="font-bold text-slate-400 uppercase tracking-wider">
-                    Shipping Address
+                  <p className="font-semibold text-on-surface-variant ">
+                    Shipping address
                   </p>
-                  <p className="text-slate-300 leading-relaxed">
+                  <p className="text-on-surface-variant leading-relaxed">
                     {selectedOrder.shippingAddress ||
                       selectedOrder.buyer?.address ||
                       "No address provided."}
                   </p>
                 </div>
                 <div className="space-y-1">
-                  <p className="font-bold text-slate-400 uppercase tracking-wider">
+                  <p className="font-semibold text-on-surface-variant ">
                     Transaction ID
                   </p>
-                  <p className="text-cyan-400 font-mono select-all bg-slate-950/50 p-1 px-2 rounded border border-slate-800 inline-block mt-0.5">
+                  <p className="text-primary tabular-nums select-all bg-surface-container-low p-1 px-2 rounded border border-outline-variant inline-block mt-0.5">
                     {selectedOrder.transactionId || "N/A"}
                   </p>
                 </div>
               </div>
 
               {/* টোটাল অ্যামাউন্ট ক্যালকুলেশন */}
-              <div className="flex justify-end text-right items-center gap-4 border-t border-dashed border-slate-800 pt-4">
-                <span className="text-slate-400 text-sm">Grand Total:</span>
-                <span className="text-2xl font-black text-emerald-400">
+              <div className="flex justify-end text-right items-center gap-4 border-t border-dashed border-outline-variant pt-4">
+                <span className="text-on-surface-variant text-sm">
+                  Grand Total:
+                </span>
+                <span className="text-2xl font-semibold text-primary">
                   ৳{" "}
                   {(
                     selectedOrder.totalAmount || selectedOrder.price
@@ -405,10 +408,10 @@ const MyOrdersPage = () => {
             </div>
 
             {/* ফুটার বাটন অ্যাকশন */}
-            <div className="p-4 border-t border-slate-800 flex justify-end gap-3 bg-slate-950/20">
+            <div className="p-4 border-t border-outline-variant flex justify-end gap-3 bg-surface-container-low">
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="px-5 py-2.5 rounded-xl border border-slate-800 hover:bg-slate-800 text-sm font-medium transition-all"
+                className="px-5 py-2.5 rounded-xl border border-outline-variant hover:bg-surface-container-high text-sm font-medium transition-colors"
               >
                 Close
               </button>
@@ -421,7 +424,7 @@ const MyOrdersPage = () => {
                     handleCancelOrder(selectedOrder._id || selectedOrder.id)
                   }
                   disabled={actionLoading}
-                  className="px-5 py-2.5 bg-gradient-to-r from-rose-500 to-red-600 text-white font-bold rounded-xl text-sm shadow-lg shadow-rose-950/20 hover:opacity-90 transition-all disabled:opacity-50"
+                  className="px-5 py-2.5 bg-error text-on-error font-semibold rounded-xl text-sm  hover:opacity-90 transition-colors disabled:opacity-50"
                 >
                   {actionLoading ? "Cancelling..." : "Cancel Order"}
                 </button>

@@ -104,48 +104,48 @@ const MyProductsPage = () => {
     setLoading(true);
   };
 
- useEffect(() => {
-   let isMounted = true;
+  useEffect(() => {
+    let isMounted = true;
 
-   const fetchData = async () => {
-     if (!sellerEmail) {
-       setProducts([]);
-       setLoading(false);
-       return;
-     }
+    const fetchData = async () => {
+      if (!sellerEmail) {
+        setProducts([]);
+        setLoading(false);
+        return;
+      }
 
-     setLoading(true);
-     try {
-       const baseUrl =
-         process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
-       const queryParams = new URLSearchParams({
-         email: sellerEmail,
-         search: search.trim(),
-         category,
-         condition,
-       });
+      setLoading(true);
+      try {
+        const baseUrl =
+          process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+        const queryParams = new URLSearchParams({
+          email: sellerEmail,
+          search: search.trim(),
+          category,
+          condition,
+        });
 
-       const response = await fetch(`${baseUrl}/api/products?${queryParams}`);
-       const res = await response.json();
+        const response = await fetch(`${baseUrl}/api/products?${queryParams}`);
+        const res = await response.json();
 
-       if (isMounted) {
-         setProducts(Array.isArray(res) ? res : res?.products || []);
-       }
-     } catch (error) {
-       console.error("Error:", error);
-     } finally {
-       if (isMounted) setLoading(false);
-     }
-   };
+        if (isMounted) {
+          setProducts(Array.isArray(res) ? res : res?.products || []);
+        }
+      } catch (error) {
+        console.error("Error:", error);
+      } finally {
+        if (isMounted) setLoading(false);
+      }
+    };
 
-   fetchData();
+    fetchData();
 
-   return () => {
-     isMounted = false;
-   };
+    return () => {
+      isMounted = false;
+    };
 
-   // এখানে কোনো ফাংশন থাকবে না, শুধু ভেরিয়েবলগুলো থাকবে:
- }, [sellerEmail, search, category, condition]);
+    // এখানে কোনো ফাংশন থাকবে না, শুধু ভেরিয়েবলগুলো থাকবে:
+  }, [sellerEmail, search, category, condition]);
   // 🗑️ [DELETE] - API-তে ডিলিট রিকোয়েস্ট
   const handleDelete = async (id) => {
     const confirmDelete = window.confirm(
@@ -253,17 +253,19 @@ const MyProductsPage = () => {
 
   if (!sellerEmail && loading) {
     return (
-      <div className="flex justify-center items-center py-20 text-white">
-        <span className="animate-spin rounded-full h-8 w-8 border-2 border-cyan-500 border-t-transparent"></span>
-        <span className="ml-3 text-slate-400">Checking authorization...</span>
+      <div className="flex justify-center items-center py-20 text-on-surface">
+        <span className="animate-spin rounded-full h-8 w-8 border-2 border-primary border-t-transparent"></span>
+        <span className="ml-3 text-on-surface-variant">
+          Checking authorization...
+        </span>
       </div>
     );
   }
 
   return (
-    <div className="space-y-8 mt-6 pb-12 text-white max-w-6xl mx-auto px-4 sm:px-0">
+    <div className="space-y-8 mt-6 pb-12 text-on-surface max-w-6xl mx-auto px-4 sm:px-0">
       <DashboardHeading
-        title="My Products"
+        title="My products"
         description="Manage all products created by you. View, search, filter, edit or delete items instantly."
       />
 
@@ -285,7 +287,11 @@ const MyProductsPage = () => {
       >
         <option value="">All Categories</option>
         {categories.map((cat) => (
-          <option key={cat} value={cat} className="bg-slate-900 text-white">
+          <option
+            key={cat}
+            value={cat}
+            className="bg-surface-container-lowest text-on-surface"
+          >
             {cat}
           </option>
         ))}
@@ -299,7 +305,11 @@ const MyProductsPage = () => {
       >
         <option value="">All Conditions</option>
         {conditions.map((cond) => (
-          <option key={cond} value={cond} className="bg-slate-900 text-white">
+          <option
+            key={cond}
+            value={cond}
+            className="bg-surface-container-lowest text-on-surface"
+          >
             {cond}
           </option>
         ))}
@@ -308,23 +318,23 @@ const MyProductsPage = () => {
       {/* 📦 ডাটা টেবিল */}
       {loading ? (
         <div className="flex justify-center items-center py-20">
-          <span className="animate-spin rounded-full h-8 w-8 border-2 border-cyan-500 border-t-transparent"></span>
-          <span className="ml-3 text-slate-400">
+          <span className="animate-spin rounded-full h-8 w-8 border-2 border-primary border-t-transparent"></span>
+          <span className="ml-3 text-on-surface-variant">
             Loading products from API...
           </span>
         </div>
       ) : products.length === 0 ? (
-        <div className="text-center py-16 bg-slate-900/20 border border-slate-800 rounded-2xl">
-          <p className="text-slate-400 text-lg">
+        <div className="text-center py-16 bg-surface-container-lowest border border-outline-variant rounded-2xl">
+          <p className="text-on-surface-variant text-lg">
             No products found matching the criteria.
           </p>
         </div>
       ) : (
-        <div className="overflow-x-auto border border-slate-800 bg-slate-900/40 backdrop-blur-md rounded-2xl shadow-xl">
+        <div className="overflow-x-auto border border-outline-variant bg-surface-container-lowest rounded-2xl ">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-800 bg-slate-950/50 text-slate-400 text-xs font-bold uppercase tracking-wider">
-                <th className="p-4 sm:p-5">Product Details</th>
+              <tr className="border-b border-outline-variant bg-surface-container-low text-on-surface-variant text-xs font-semibold ">
+                <th className="p-4 sm:p-5">Product details</th>
                 <th className="p-4">Category</th>
                 <th className="p-4">Condition</th>
                 <th className="p-4">Price</th>
@@ -332,16 +342,16 @@ const MyProductsPage = () => {
                 <th className="p-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60 text-sm">
+            <tbody className="divide-y divide-outline-variant/60 text-sm">
               {paginatedProducts.map((product) => {
                 const imgUrl = getProductImage(product);
                 return (
                   <tr
                     key={product._id}
-                    className="hover:bg-slate-800/30 transition-colors"
+                    className="hover:bg-surface-container-high transition-colors"
                   >
                     <td className="p-4 sm:p-5 flex items-center gap-4">
-                      <div className="w-12 h-12 relative rounded-xl border border-slate-700 overflow-hidden flex-shrink-0 bg-slate-950">
+                      <div className="w-12 h-12 relative rounded-xl border border-outline-variant overflow-hidden flex-shrink-0 bg-surface-container-low">
                         {imgUrl ? (
                           <Image
                             src={imgUrl}
@@ -352,26 +362,28 @@ const MyProductsPage = () => {
                             className="object-cover"
                           />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center text-[10px] text-slate-600">
+                          <div className="w-full h-full flex items-center justify-center text-xs text-outline">
                             No Image
                           </div>
                         )}
                       </div>
-                      <div className="max-w-xs truncate font-semibold text-slate-200">
+                      <div className="max-w-xs truncate font-semibold text-on-surface">
                         {product.title}
                       </div>
                     </td>
 
-                    <td className="p-4 text-slate-300">{product.category}</td>
+                    <td className="p-4 text-on-surface-variant">
+                      {product.category}
+                    </td>
                     <td className="p-4">
-                      <span className="px-2.5 py-1 text-xs rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                      <span className="px-2.5 py-1 text-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant">
                         {product.condition}
                       </span>
                     </td>
-                    <td className="p-4 font-mono font-bold text-emerald-400">
+                    <td className="p-4 tabular-nums font-semibold text-primary">
                       ৳ {product.price}
                     </td>
-                    <td className="p-4 font-mono text-slate-400">
+                    <td className="p-4 tabular-nums text-on-surface-variant">
                       {product.stock} pcs
                     </td>
 
@@ -379,13 +391,13 @@ const MyProductsPage = () => {
                       <div className="flex justify-end gap-2">
                         <button
                           onClick={() => openEditModal(product)}
-                          className="p-2 text-cyan-400 hover:bg-cyan-500/10 border border-transparent hover:border-cyan-500/20 rounded-lg transition-all"
+                          className="p-2 text-primary hover:bg-primary/10 border border-transparent hover:border-primary/20 rounded-lg transition-colors"
                         >
                           <Pencil className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => handleDelete(product._id)}
-                          className="p-2 text-rose-400 hover:bg-rose-500/10 border border-transparent hover:border-rose-500/20 rounded-lg transition-all"
+                          className="p-2 text-error hover:bg-error/10 border border-transparent hover:border-error/20 rounded-lg transition-colors"
                         >
                           <TrashBin className="w-4 h-4" />
                         </button>
@@ -402,14 +414,16 @@ const MyProductsPage = () => {
       {/* Pagination Bar */}
       {!loading && totalPages > 1 && (
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-          <p className="text-xs text-slate-500 font-medium">
+          <p className="text-xs text-outline font-medium">
             Showing{" "}
-            <span className="text-slate-300 font-bold">
+            <span className="text-on-surface-variant font-semibold">
               {(currentPage - 1) * ITEMS_PER_PAGE + 1}–
               {Math.min(currentPage * ITEMS_PER_PAGE, products.length)}
             </span>{" "}
             of{" "}
-            <span className="text-slate-300 font-bold">{products.length}</span>{" "}
+            <span className="text-on-surface-variant font-semibold">
+              {products.length}
+            </span>{" "}
             products
           </p>
 
@@ -417,7 +431,7 @@ const MyProductsPage = () => {
             <button
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
               disabled={currentPage === 1}
-              className="h-9 w-9 flex items-center justify-center rounded-xl border border-slate-800 bg-slate-900/60 text-slate-400 hover:bg-slate-800 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-all text-sm font-bold"
+              className="h-9 w-9 flex items-center justify-center rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface disabled:opacity-30 disabled:cursor-not-allowed transition-colors text-sm font-semibold"
             >
               ‹
             </button>
@@ -440,7 +454,7 @@ const MyProductsPage = () => {
                 item === "..." ? (
                   <span
                     key={`ellipsis-${idx}`}
-                    className="h-9 w-9 flex items-center justify-center text-slate-600 text-xs select-none"
+                    className="h-9 w-9 flex items-center justify-center text-outline text-xs select-none"
                   >
                     ···
                   </span>
@@ -448,10 +462,10 @@ const MyProductsPage = () => {
                   <button
                     key={item}
                     onClick={() => setCurrentPage(item)}
-                    className={`h-9 w-9 flex items-center justify-center rounded-xl border text-xs font-bold transition-all ${
+                    className={`h-9 w-9 flex items-center justify-center rounded-xl border text-xs font-semibold transition-colors ${
                       currentPage === item
-                        ? "bg-cyan-500 border-cyan-500 text-white shadow-lg shadow-cyan-500/20"
-                        : "border-slate-800 bg-slate-900/60 text-slate-400 hover:bg-slate-800 hover:text-white"
+                        ? "bg-primary border-primary text-on-primary  "
+                        : "border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
                     }`}
                   >
                     {item}
@@ -462,7 +476,7 @@ const MyProductsPage = () => {
             <button
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
               disabled={currentPage === totalPages}
-              className="h-9 w-9 flex items-center justify-center rounded-xl border border-slate-800 bg-slate-900/60 text-slate-400 hover:bg-slate-800 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-all text-sm font-bold"
+              className="h-9 w-9 flex items-center justify-center rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface disabled:opacity-30 disabled:cursor-not-allowed transition-colors text-sm font-semibold"
             >
               ›
             </button>
@@ -472,22 +486,22 @@ const MyProductsPage = () => {
 
       {/* 🪟 EDIT MODAL */}
       {isEditModalOpen && editingProduct && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-slate-900 border border-slate-800 w-full max-w-xl rounded-2xl shadow-2xl p-6 sm:p-8 space-y-6 relative text-white">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 ">
+          <div className="bg-surface-container-lowest border border-outline-variant w-full max-w-xl rounded-2xl  p-6 sm:p-8 space-y-6 relative text-on-surface">
             <button
               onClick={() => setIsEditModalOpen(false)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-white"
+              className="absolute top-4 right-4 text-on-surface-variant hover:text-on-surface"
             >
               <Xmark className="w-5 h-5" />
             </button>
 
-            <h3 className="text-xl font-bold border-b border-slate-800 pb-3">
+            <h3 className="text-xl font-semibold border-b border-outline-variant pb-3">
               Edit Product Information
             </h3>
 
             <form onSubmit={handleUpdateSubmit} className="space-y-4">
               <div className="space-y-1">
-                <label className="text-xs text-slate-400 font-semibold uppercase">
+                <label className="text-xs text-on-surface-variant font-semibold ">
                   Product Title
                 </label>
                 <input
@@ -496,13 +510,13 @@ const MyProductsPage = () => {
                   value={editingProduct.title}
                   onChange={handleEditChange}
                   required
-                  className="w-full h-10 px-4 rounded-xl border border-slate-800 bg-slate-950/60 focus:outline-none focus:border-cyan-500 transition-colors"
+                  className="w-full h-10 px-4 rounded-xl border border-outline-variant bg-surface-container-low focus:outline-none focus:border-primary transition-colors"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="text-xs text-slate-400 font-semibold uppercase">
+                  <label className="text-xs text-on-surface-variant font-semibold ">
                     Price (BDT)
                   </label>
                   <input
@@ -511,11 +525,11 @@ const MyProductsPage = () => {
                     value={editingProduct.price}
                     onChange={handleEditChange}
                     required
-                    className="w-full h-10 px-4 rounded-xl border border-slate-800 bg-slate-950/60 focus:outline-none focus:border-cyan-500 transition-colors"
+                    className="w-full h-10 px-4 rounded-xl border border-outline-variant bg-surface-container-low focus:outline-none focus:border-primary transition-colors"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs text-slate-400 font-semibold uppercase">
+                  <label className="text-xs text-on-surface-variant font-semibold ">
                     Stock Qty
                   </label>
                   <input
@@ -524,41 +538,49 @@ const MyProductsPage = () => {
                     value={editingProduct.stock}
                     onChange={handleEditChange}
                     required
-                    className="w-full h-10 px-4 rounded-xl border border-slate-800 bg-slate-950/60 focus:outline-none focus:border-cyan-500 transition-colors"
+                    className="w-full h-10 px-4 rounded-xl border border-outline-variant bg-surface-container-low focus:outline-none focus:border-primary transition-colors"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="text-xs text-slate-400 font-semibold uppercase">
+                  <label className="text-xs text-on-surface-variant font-semibold ">
                     Category
                   </label>
                   <select
                     name="category"
                     value={editingProduct.category}
                     onChange={handleEditChange}
-                    className="w-full h-10 px-4 rounded-xl border border-slate-800 bg-slate-950/60 focus:outline-none focus:border-cyan-500 transition-colors"
+                    className="w-full h-10 px-4 rounded-xl border border-outline-variant bg-surface-container-low focus:outline-none focus:border-primary transition-colors"
                   >
                     {categories.map((cat) => (
-                      <option key={cat} value={cat} className="bg-slate-900">
+                      <option
+                        key={cat}
+                        value={cat}
+                        className="bg-surface-container-lowest"
+                      >
                         {cat}
                       </option>
                     ))}
                   </select>
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs text-slate-400 font-semibold uppercase">
+                  <label className="text-xs text-on-surface-variant font-semibold ">
                     Condition
                   </label>
                   <select
                     name="condition"
                     value={editingProduct.condition}
                     onChange={handleEditChange}
-                    className="w-full h-10 px-4 rounded-xl border border-slate-800 bg-slate-950/60 focus:outline-none focus:border-cyan-500 transition-colors"
+                    className="w-full h-10 px-4 rounded-xl border border-outline-variant bg-surface-container-low focus:outline-none focus:border-primary transition-colors"
                   >
                     {conditions.map((cond) => (
-                      <option key={cond} value={cond} className="bg-slate-900">
+                      <option
+                        key={cond}
+                        value={cond}
+                        className="bg-surface-container-lowest"
+                      >
                         {cond}
                       </option>
                     ))}
@@ -567,7 +589,7 @@ const MyProductsPage = () => {
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs text-slate-400 font-semibold uppercase">
+                <label className="text-xs text-on-surface-variant font-semibold ">
                   Description
                 </label>
                 <textarea
@@ -576,7 +598,7 @@ const MyProductsPage = () => {
                   onChange={handleEditChange}
                   rows={3}
                   required
-                  className="w-full p-3 rounded-xl border border-slate-800 bg-slate-950/60 focus:outline-none focus:border-cyan-500 transition-colors resize-none"
+                  className="w-full p-3 rounded-xl border border-outline-variant bg-surface-container-low focus:outline-none focus:border-primary transition-colors resize-none"
                 />
               </div>
 
@@ -584,16 +606,16 @@ const MyProductsPage = () => {
                 <button
                   type="button"
                   onClick={() => setIsEditModalOpen(false)}
-                  className="px-5 h-10 rounded-xl border border-slate-800 bg-slate-950 text-slate-400 font-bold hover:text-white transition-colors"
+                  className="h-10 rounded-lg border border-outline-variant bg-surface-container-low px-5 font-semibold text-on-surface-variant transition-colors hover:text-on-surface"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={updateLoading}
-                  className="px-6 h-10 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 font-bold shadow-lg disabled:opacity-50 transition-opacity"
+                  className="h-10 rounded-lg bg-primary px-6 font-semibold text-on-primary transition-colors hover:bg-primary/90 disabled:opacity-50"
                 >
-                  {updateLoading ? "Saving Changes..." : "Save Changes"}
+                  {updateLoading ? "Saving changes..." : "Save changes"}
                 </button>
               </div>
             </form>
@@ -602,6 +624,6 @@ const MyProductsPage = () => {
       )}
     </div>
   );
-};;
+};
 
 export default MyProductsPage;

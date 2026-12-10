@@ -4,7 +4,6 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { motion } from "motion/react";
 import { useForm, Controller } from "react-hook-form";
 import {
   Card,
@@ -122,26 +121,17 @@ export default function SigninPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-surface px-4 relative overflow-hidden font-sans">
-      {/* Background Subtle Brand Gradients */}
-      <div className="absolute top-0 right-0 w-80 h-80 bg-primary/5 rounded-full filter blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-primary/5 rounded-full filter blur-3xl pointer-events-none" />
-
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-        className="w-full max-w-md"
-      >
-        <Card className="w-full p-6 sm:p-8 bg-surface-container-lowest border border-outline-variant/40 shadow-[0_4px_16px_rgba(0,0,0,0.06)] rounded-2xl transition-all duration-300 hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
+    <div className="flex min-h-screen items-center justify-center bg-surface px-4 py-12 font-sans">
+      <div className="w-full max-w-md">
+        <Card className="w-full rounded-2xl border border-outline-variant/40 bg-surface-container-lowest p-6 sm:p-8">
           {/* Header */}
           <div className="flex flex-col items-center justify-center gap-1.5 pb-6 text-center">
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-on-surface font-display">
-              Welcome Back
+            <h1 className="font-display text-2xl font-semibold tracking-tight text-on-surface sm:text-3xl">
+              Welcome back
             </h1>
-            <p className="text-sm text-on-surface-variant font-sans">
-              Sign in to manage your pre-loved goods on{" "}
-              <span className="text-primary font-semibold font-sans">
+            <p className="font-sans text-sm text-on-surface-variant">
+              Sign in to manage your listings on{" "}
+              <span className="font-sans font-semibold text-primary">
                 NaiSell Hub
               </span>
             </p>
@@ -172,20 +162,20 @@ export default function SigninPage() {
                   });
                 }
               }}
-              className="w-full border border-outline-variant hover:border-outline text-on-surface font-medium h-11 rounded-2xl bg-surface-container-lowest hover:bg-surface-container-low transition-all duration-200 text-sm flex items-center justify-center gap-2.5"
+              className="flex h-11 w-full items-center justify-center gap-2.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-sm font-medium text-on-surface transition-colors hover:border-outline hover:bg-surface-container-low"
             >
               <FontAwesomeIcon
                 icon={faGoogle}
                 className="text-base text-primary"
               />
-              Log in with Google
+              Continue with Google
             </Button>
 
             {/* Divider */}
-            <div className="flex items-center my-1 w-full">
+            <div className="my-1 flex w-full items-center">
               <div className="flex-1 border-t border-outline-variant/60"></div>
-              <span className="px-3 text-[11px] text-outline uppercase tracking-wider font-semibold">
-                Or
+              <span className="px-3 font-sans text-xs font-medium text-outline">
+                or
               </span>
               <div className="flex-1 border-t border-outline-variant/60"></div>
             </div>
@@ -207,7 +197,7 @@ export default function SigninPage() {
                   className="flex flex-col gap-1.5 w-full"
                 >
                   <Label className="text-sm font-medium text-on-surface-variant">
-                    Email Address
+                    Email
                   </Label>
                   <div className="relative flex items-center">
                     <FontAwesomeIcon
@@ -218,7 +208,7 @@ export default function SigninPage() {
                       {...field}
                       type="email"
                       placeholder="you@example.com"
-                      className="w-full pl-10 pr-3 py-2 bg-surface-container-low border border-outline-variant text-on-surface placeholder-outline hover:border-outline focus:outline-none focus:border-primary rounded-2xl transition-colors text-sm h-11"
+                      className="h-11 w-full rounded-lg border border-outline-variant bg-surface-container-low py-2 pl-10 pr-3 text-sm text-on-surface transition-colors placeholder:text-outline hover:border-outline focus:border-primary focus:outline-none"
                     />
                   </div>
                   <FieldError className="text-xs text-error mt-1">
@@ -258,7 +248,7 @@ export default function SigninPage() {
                       {...field}
                       type={isVisible ? "text" : "password"}
                       placeholder="••••••••"
-                      className="w-full pl-10 pr-10 py-2 bg-surface-container-low border border-outline-variant text-on-surface placeholder-outline hover:border-outline focus:outline-none focus:border-primary rounded-2xl transition-colors text-sm h-11"
+                      className="h-11 w-full rounded-lg border border-outline-variant bg-surface-container-low py-2 pl-10 pr-10 text-sm text-on-surface transition-colors placeholder:text-outline hover:border-outline focus:border-primary focus:outline-none"
                     />
                     <button
                       className="absolute right-3 focus:outline-none text-outline hover:text-primary transition-colors z-10"
@@ -279,12 +269,12 @@ export default function SigninPage() {
             {/* Submit Button */}
             <Button
               type="submit"
-              className="w-full bg-primary hover:bg-primary-container text-on-primary font-semibold rounded-2xl text-sm h-12 shadow-sm transition-all duration-300 mt-2 flex items-center justify-center gap-2"
+              className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary text-sm font-semibold text-on-primary transition-colors hover:bg-primary/90"
               isLoading={isLoading}
               isDisabled={isLoading}
             >
               {!isLoading && <FontAwesomeIcon icon={faArrowRightToBracket} />}
-              Sign In
+              Sign in
             </Button>
 
             {/* Navigation Option */}
@@ -292,7 +282,7 @@ export default function SigninPage() {
               Don&apos;t have an account?{" "}
               <Link
                 href="/auth/register"
-                className="font-bold text-primary hover:underline cursor-pointer transition-colors text-sm font-sans"
+                className="font-semibold text-primary hover:underline cursor-pointer transition-colors text-sm font-sans"
               >
                 Create an account
               </Link>
@@ -300,8 +290,8 @@ export default function SigninPage() {
 
             {/* Demo Login Buttons */}
             <div className="pt-4 border-t border-outline-variant/20">
-              <p className="text-xs text-center text-outline uppercase tracking-wider font-semibold mb-3 font-sans">
-                Quick Demo Login
+              <p className="mb-3 text-center font-sans text-xs font-medium text-outline">
+                Try a demo account
               </p>
               <div className="grid grid-cols-3 gap-2">
                 {[
@@ -310,24 +300,21 @@ export default function SigninPage() {
                     email: "demo@naisell.com",
                     name: "Demo Buyer",
                     password: "password123",
-                    color:
-                      "bg-primary/10 text-primary hover:bg-primary/20 border-primary/20",
+                    tone: "border-outline-variant text-on-surface-variant hover:bg-surface-container-low",
                   },
                   {
                     role: "Seller",
                     email: "seller@naisell.com",
                     name: "Demo Seller",
                     password: "password123",
-                    color:
-                      "bg-secondary-container/20 text-secondary-container hover:bg-secondary-container/30 border-secondary-container/30",
+                    tone: "border-outline-variant text-on-surface-variant hover:bg-surface-container-low",
                   },
                   {
                     role: "Admin",
                     email: "admin@naisell.com",
                     name: "Demo Admin",
                     password: "admin321",
-                    color:
-                      "bg-tertiary-container/20 text-on-tertiary-container hover:bg-tertiary-container/30 border-tertiary-container/30",
+                    tone: "border-outline-variant text-on-surface-variant hover:bg-surface-container-low",
                   },
                 ].map((demo) => (
                   <button
@@ -369,10 +356,7 @@ export default function SigninPage() {
                           return;
                         }
 
-                        await finishLogin(
-                          toastId,
-                          `Logged in as ${demo.role}!`,
-                        );
+                        await finishLogin(toastId, `Logged in as ${demo.role}`);
                       } catch {
                         toast.update(toastId, {
                           render: "Login failed",
@@ -384,19 +368,20 @@ export default function SigninPage() {
                         setIsLoading(false);
                       }
                     }}
-                    className={`px-3 py-2 rounded-lg border text-xs font-bold font-sans transition-all cursor-pointer ${demo.color}`}
+                    className={`cursor-pointer rounded-lg border px-3 py-2 font-sans text-xs font-medium transition-colors ${demo.tone}`}
                   >
                     {demo.role}
                   </button>
                 ))}
               </div>
-              <p className="text-[10px] text-outline text-center mt-2 font-sans">
-                Passwords: Buyer/Seller: password123 | Admin: admin321
+              <p className="text-xs text-outline text-center mt-2 font-sans">
+                Demo passwords: buyer and seller use password123, admin uses
+                admin321
               </p>
             </div>
           </Form>
         </Card>
-      </motion.div>
+      </div>
     </div>
   );
 }

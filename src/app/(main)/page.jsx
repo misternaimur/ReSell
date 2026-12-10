@@ -6,7 +6,6 @@ import SuccessStories from "@/components/SuccessStories";
 import MarketplaceStats from "@/components/MarketplaceStats";
 import SustainabilityImpact from "@/components/SustainabilityImpact";
 
-
 export default function Home() {
   return (
     <div className="flex flex-col w-full bg-surface font-sans">

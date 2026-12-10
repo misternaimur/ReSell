@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { motion } from "motion/react";
 import { Button } from "@heroui/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -17,60 +16,54 @@ export default function SustainabilityImpact() {
     {
       id: 1,
       icon: faLeaf,
-      title: "Carbon Offset",
+      title: "Carbon offset",
       stat: "65%",
       description:
-        "Reduction in CO2 emissions when extending a product's lifecycle instead of buying brand new.",
+        "Average CO2 reduction when a quality item is kept in use instead of replaced with new.",
     },
     {
       id: 2,
       icon: faWater,
-      title: "Water Saved",
+      title: "Water saved",
       stat: "2.7k L",
       description:
-        "Average amount of water preserved per pre-loved cotton item kept in circulation.",
+        "Water preserved on average for every pre-loved cotton item kept in circulation.",
     },
     {
       id: 3,
       icon: faTrashAlt,
-      title: "Waste Diverted",
+      title: "Waste diverted",
       stat: "140M",
       description:
-        "Tons of textile and electronic waste prevented from entering landfills globally each year.",
+        "Tons of textile and electronic waste kept out of landfill globally each year.",
     },
   ];
 
   return (
-    <section className="py-24 px-4 sm:px-6 lg:px-12 bg-surface relative overflow-hidden">
-      {/* Decorative Blur Background Elements */}
-      <div className="absolute top-12 left-1/4 w-96 h-96 bg-primary/5 rounded-full filter blur-3xl pointer-events-none" />
-      <div className="absolute bottom-12 right-10 w-72 h-72 bg-secondary-container/5 rounded-full filter blur-3xl pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* LEFT COLUMN: TEXT INFO */}
-          <div className="lg:col-span-5 space-y-6">
+    <section className="relative overflow-hidden bg-surface px-6 py-16 sm:py-24 lg:px-12">
+      <div className="relative z-10 mx-auto max-w-7xl">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="space-y-6 lg:col-span-5">
             <div className="space-y-4">
-              <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-surface-container-lowest border border-outline-variant/40 shadow-[0_2px_6px_rgba(0,0,0,0.02)] text-primary rounded-full text-xs font-bold uppercase tracking-wider font-sans">
+              <span className="inline-flex items-center gap-2 rounded-full border border-outline-variant/40 bg-surface-container-lowest px-3 py-1.5 font-sans text-xs font-medium text-primary ">
                 <FontAwesomeIcon
                   icon={faGlobeAmericas}
-                  className="text-primary animate-[spin_8s_linear_infinite]"
+                  className="text-primary"
                 />
-                Our Eco Mission
+                Our eco mission
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-on-surface leading-[1.15] font-display">
-                Small Choices, <br />
-                <span className="text-primary bg-gradient-to-r from-primary to-primary-container bg-clip-text text-transparent">
-                  Massive Planetary Impact
+              <h2 className="font-display text-3xl font-semibold leading-[1.15] tracking-tight text-on-surface sm:text-4xl">
+                Small choices,
+                <br />
+                <span className="text-primary">
+                  measurable planetary impact
                 </span>
               </h2>
             </div>
 
-            <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed font-sans">
-              Every pre-loved item you buy or sell on NaiSell Hub changes
-              the equation. By giving quality goods a second life, we bypass the
-              heavy environmental toll of manufacturing, resource extraction,
-              and global shipping.
+            <p className="max-w-lg font-sans text-sm leading-relaxed text-on-surface-variant sm:text-base">
+              Buying something already made skips manufacturing, resource
+              extraction, and shipping. These are the average savings per item.
             </p>
 
             <div className="pt-2">
@@ -78,53 +71,41 @@ export default function SustainabilityImpact() {
                 endContent={
                   <FontAwesomeIcon
                     icon={faArrowRight}
-                    className="text-xs group-hover:translate-x-1 transition-transform"
+                    className="text-xs transition-transform group-hover:translate-x-0.5"
                   />
                 }
-                className="group bg-primary hover:bg-primary/95 text-on-primary font-semibold px-6 h-12 rounded-[8px] shadow-sm transition-all duration-300 font-sans"
+                className="group h-12 rounded-lg bg-primary px-6 font-sans font-semibold text-on-primary transition-colors hover:bg-primary/90"
               >
-                Learn More About Our Green Initiative
+                Learn more about our green initiative
               </Button>
             </div>
           </div>
 
-          {/* RIGHT COLUMN: IMPACT CARDS */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-6">
-            {impacts.map((item, index) => (
-              <motion.div
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 lg:col-span-7">
+            {impacts.map((item) => (
+              <div
                 key={item.id}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{
-                  duration: 0.6,
-                  delay: index * 0.15,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                whileHover={{ y: -8 }}
-                className="bg-surface-container-low/80 backdrop-blur-md border border-outline-variant/30 hover:border-primary/30 rounded-2xl p-6 flex flex-col justify-between h-full shadow-[0_8px_30px_rgb(0,0,0,0.015)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.04)] transition-all duration-300 group cursor-default"
+                className="group flex h-full flex-col justify-between rounded-2xl border border-outline-variant/30 bg-surface-container-lowest p-6 transition-colors duration-200 hover:border-primary/30"
               >
                 <div className="space-y-5">
-                  {/* Icon Wrapper */}
-                  <div className="w-12 h-12 rounded-xl bg-surface-container-low text-primary flex items-center justify-center shadow-sm group-hover:bg-primary group-hover:text-white group-hover:rotate-[6deg] transition-all duration-300 text-base">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-surface-container-low text-base text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-on-primary">
                     <FontAwesomeIcon icon={item.icon} />
                   </div>
 
-                  {/* Stat Big Number */}
-                  <h3 className="text-3xl sm:text-4xl font-black text-on-surface tracking-tight group-hover:text-primary transition-colors duration-200 font-display">
+                  <h3 className="font-display text-3xl font-semibold tabular-nums tracking-tight text-on-surface transition-colors duration-200 group-hover:text-primary sm:text-4xl">
                     {item.stat}
                   </h3>
                 </div>
 
-                <div className="space-y-1.5 mt-8">
-                  <h4 className="text-sm font-bold text-on-surface tracking-tight font-sans">
+                <div className="mt-8 space-y-1.5">
+                  <h4 className="font-sans text-sm font-semibold tracking-tight text-on-surface">
                     {item.title}
                   </h4>
-                  <p className="text-[12px] text-on-surface-variant leading-relaxed font-sans">
+                  <p className="font-sans text-xs leading-relaxed text-on-surface-variant">
                     {item.description}
                   </p>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

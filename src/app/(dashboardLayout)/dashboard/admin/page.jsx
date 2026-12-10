@@ -60,12 +60,12 @@ export default function AdminDashboardPage() {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* Total Users */}
-          <div className="bg-surface-container border border-outline-variant/60 p-6 rounded-2xl shadow-sm flex items-center justify-between transition-all hover:border-secondary/30 hover:bg-surface-container-high">
+          <div className="bg-surface-container border border-outline-variant/60 p-6 rounded-2xl  flex items-center justify-between transition-colors hover:border-secondary/30 hover:bg-surface-container-high">
             <div className="space-y-2">
-              <p className="text-xs font-bold text-on-surface-variant uppercase tracking-wider">
+              <p className="text-xs font-semibold text-on-surface-variant ">
                 Total Users
               </p>
-              <h3 className="text-3xl font-black text-secondary">
+              <h3 className="text-3xl font-semibold text-secondary">
                 {stats.totalUsers.toLocaleString()}
               </h3>
             </div>
@@ -74,13 +74,13 @@ export default function AdminDashboardPage() {
             </div>
           </div>
 
-          {/* Total Products */}
-          <div className="bg-surface-container border border-outline-variant/60 p-6 rounded-2xl shadow-sm flex items-center justify-between transition-all hover:border-primary/30 hover:bg-surface-container-high">
+          {/* Total products */}
+          <div className="bg-surface-container border border-outline-variant/60 p-6 rounded-2xl  flex items-center justify-between transition-colors hover:border-primary/30 hover:bg-surface-container-high">
             <div className="space-y-2">
-              <p className="text-xs font-bold text-on-surface-variant uppercase tracking-wider">
-                Total Products
+              <p className="text-xs font-semibold text-on-surface-variant ">
+                Total products
               </p>
-              <h3 className="text-3xl font-black text-primary">
+              <h3 className="text-3xl font-semibold text-primary">
                 {stats.totalProducts.toLocaleString()}
               </h3>
             </div>
@@ -89,13 +89,13 @@ export default function AdminDashboardPage() {
             </div>
           </div>
 
-          {/* Total Orders */}
-          <div className="bg-surface-container border border-outline-variant/60 p-6 rounded-2xl shadow-sm flex items-center justify-between transition-all hover:border-primary/30 hover:bg-surface-container-high">
+          {/* Total orders */}
+          <div className="bg-surface-container border border-outline-variant/60 p-6 rounded-2xl  flex items-center justify-between transition-colors hover:border-primary/30 hover:bg-surface-container-high">
             <div className="space-y-2">
-              <p className="text-xs font-bold text-on-surface-variant uppercase tracking-wider">
-                Total Orders
+              <p className="text-xs font-semibold text-on-surface-variant ">
+                Total orders
               </p>
-              <h3 className="text-3xl font-black text-primary">
+              <h3 className="text-3xl font-semibold text-primary">
                 {stats.totalOrders.toLocaleString()}
               </h3>
             </div>
@@ -112,11 +112,13 @@ export default function AdminDashboardPage() {
           <FontAwesomeIcon icon={faShieldHalved} className="w-8 h-8" />
         </div>
         <div>
-          <h4 className="text-lg font-bold text-secondary mb-1">
+          <h4 className="text-lg font-semibold text-secondary mb-1">
             System Secured
           </h4>
           <p className="text-sm text-on-surface-variant">
-            You are viewing this panel with Administrative Privileges. All actions taken here affect the entire platform. Please proceed with caution.
+            You are viewing this panel with Administrative Privileges. All
+            actions taken here affect the entire platform. Please proceed with
+            caution.
           </p>
         </div>
       </div>

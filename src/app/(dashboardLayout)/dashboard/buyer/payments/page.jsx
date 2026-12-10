@@ -55,61 +55,61 @@ const PaymentHistoryPage = () => {
       case "paid":
       case "success":
         return {
-          bg: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+          bg: "bg-primary/10 text-primary border-primary/20",
           icon: <FaCheckCircle className="inline mr-1" />,
         };
       case "pending":
         return {
-          bg: "bg-amber-500/10 text-amber-400 border-amber-500/20",
+          bg: "bg-surface-container-high text-on-surface-variant border-outline-variant",
           icon: <FaClock className="inline mr-1" />,
         };
       case "failed":
       case "cancelled":
         return {
-          bg: "bg-rose-500/10 text-rose-400 border-rose-500/20",
+          bg: "bg-error/10 text-error border-error/20",
           icon: <FaTimesCircle className="inline mr-1" />,
         };
       default:
         return {
-          bg: "bg-slate-500/10 text-slate-400 border-slate-500/20",
+          bg: "bg-surface-container-high text-on-surface-variant border-outline/20",
           icon: null,
         };
     }
   };
 
   return (
-    <div className="space-y-8 mt-6 pb-12 text-white max-w-6xl mx-auto px-4">
+    <div className="space-y-8 mt-6 pb-12 text-on-surface max-w-6xl mx-auto px-4">
       {/* 🎯 হেডিং সেকশন */}
       <DashboardHeading
-        title="Payment History"
+        title="Payment history"
         description="Monitor all your transaction records, billing amounts, method of payment, and official statements."
       />
 
       {/* 📋 পেমেন্ট রেকর্ড টেবিল */}
-      <div className="bg-slate-900/30 backdrop-blur-md border border-slate-800/80 rounded-2xl shadow-2xl overflow-hidden">
+      <div className="bg-surface-container-lowest border border-outline-variant/80 rounded-2xl  overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-950/60 text-slate-400 text-xs font-bold uppercase tracking-wider border-b border-slate-800">
+              <tr className="bg-surface-container-low text-on-surface-variant text-xs font-semibold border-b border-outline-variant">
                 <th className="p-4 pl-6">Transaction ID</th>
-                <th className="p-4">Payment Method</th>
+                <th className="p-4">Payment method</th>
                 <th className="p-4">Date & Time</th>
                 <th className="p-4">Amount</th>
                 <th className="p-4 pr-6">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-900 text-sm">
+            <tbody className="divide-y divide-outline-variant text-sm">
               {loading ? (
                 <tr>
-                  <td colSpan="5" className="p-8 text-center text-slate-500">
+                  <td colSpan="5" className="p-8 text-center text-outline">
                     Loading payment history...
                   </td>
                 </tr>
               ) : payments.length === 0 ? (
                 <tr>
-                  <td colSpan="5" className="p-12 text-center text-slate-500">
+                  <td colSpan="5" className="p-12 text-center text-outline">
                     <div className="flex flex-col items-center justify-center space-y-2">
-                      <FaReceipt size={32} className="text-slate-700" />
+                      <FaReceipt size={32} className="text-outline" />
                       <p>No transactions found for this account.</p>
                     </div>
                   </td>
@@ -121,27 +121,27 @@ const PaymentHistoryPage = () => {
                   return (
                     <tr
                       key={payment._id || payment.transactionId}
-                      className="hover:bg-slate-900/30 transition-colors"
+                      className="hover:bg-surface-container-lowest transition-colors"
                     >
                       {/* ট্রানজেকশন আইডি */}
-                      <td className="p-4 pl-6 font-mono text-cyan-400 text-xs select-all">
+                      <td className="p-4 pl-6 tabular-nums text-primary text-xs select-all">
                         {payment.transactionId
                           ? payment.transactionId.toUpperCase()
                           : "N/A"}
                       </td>
 
                       {/* পেমেন্ট মেথড (bKash, SSLCommerz, Card ইত্যাদি) */}
-                      <td className="p-4 text-slate-300 font-medium">
+                      <td className="p-4 text-on-surface-variant font-medium">
                         <div className="flex items-center gap-2">
-                          <FaCreditCard className="text-slate-500 text-xs" />
+                          <FaCreditCard className="text-outline text-xs" />
                           <span>{payment.method || "Online Payment"}</span>
                         </div>
                       </td>
 
                       {/* পেমেন্ট তারিখ */}
-                      <td className="p-4 text-slate-400 text-xs">
+                      <td className="p-4 text-on-surface-variant text-xs">
                         <div className="flex items-center gap-1.5">
-                          <FaCalendarAlt className="text-slate-600" />
+                          <FaCalendarAlt className="text-outline" />
                           <span>
                             {payment.date
                               ? new Date(payment.date).toLocaleString("en-US", {
@@ -154,7 +154,7 @@ const PaymentHistoryPage = () => {
                       </td>
 
                       {/* মোট টাকা */}
-                      <td className="p-4 font-black text-emerald-400 text-base">
+                      <td className="p-4 font-semibold text-primary text-base">
                         ৳ {payment.amount}
                       </td>
 

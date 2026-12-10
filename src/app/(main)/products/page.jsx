@@ -5,7 +5,6 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "motion/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faCheckCircle,
@@ -135,11 +134,11 @@ export default function AllProductsPage() {
       <div className="max-w-7xl mx-auto">
         {/* --- HEADER --- */}
         <div className="mb-8 text-center">
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-on-surface font-display">
-            Explore <span className="text-primary">All Products</span>
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-on-surface font-display">
+            All products
           </h1>
-          <p className="text-sm text-on-surface-variant mt-2 font-sans">
-            Find the perfect deals on pre-owned and refurbished items.
+          <p className="mt-2 font-sans text-sm text-on-surface-variant">
+            Every current listing, filtered the way you want.
           </p>
         </div>
 
@@ -157,7 +156,7 @@ export default function AllProductsPage() {
                 setSearch(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full h-10 pl-10 pr-4 rounded-xl border border-outline-variant/40 bg-surface text-on-surface text-sm font-sans focus:outline-none focus:border-primary transition"
+              className="h-10 w-full rounded-lg border border-outline-variant/40 bg-surface pl-10 pr-4 font-sans text-sm text-on-surface transition-colors focus:border-primary focus:outline-none"
             />
           </div>
 
@@ -198,9 +197,9 @@ export default function AllProductsPage() {
                 setCondition(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full h-10 px-4 rounded-xl border border-outline-variant/40 bg-surface text-on-surface text-sm font-sans focus:outline-none focus:border-primary transition appearance-none cursor-pointer"
+              className="h-10 w-full cursor-pointer appearance-none rounded-lg border border-outline-variant/40 bg-surface px-4 font-sans text-sm text-on-surface transition-colors focus:border-primary focus:outline-none"
             >
-              <option value="">All Conditions</option>
+              <option value="">All conditions</option>
               {["Pristine", "Like New", "Refurbished", "Good", "Used"].map(
                 (c) => (
                   <option key={c} value={c}>
@@ -218,11 +217,11 @@ export default function AllProductsPage() {
                 setSortBy(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full h-10 px-4 rounded-xl border border-outline-variant/40 bg-surface text-on-surface text-sm font-sans focus:outline-none focus:border-primary transition appearance-none cursor-pointer"
+              className="h-10 w-full cursor-pointer appearance-none rounded-lg border border-outline-variant/40 bg-surface px-4 font-sans text-sm text-on-surface transition-colors focus:border-primary focus:outline-none"
             >
-              <option value="">Sort By</option>
-              <option value="price-low">Price: Low to High</option>
-              <option value="price-high">Price: High to Low</option>
+              <option value="">Sort by</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
             </select>
           </div>
         </div>
@@ -252,19 +251,12 @@ export default function AllProductsPage() {
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
               {paginatedProducts.map((product) => (
                 <Link key={product._id} href={`/products/${product._id}`}>
-                  <motion.article
-                    whileHover={{
-                      y: -6,
-                      boxShadow: "0 16px 32px -12px rgba(0,0,0,0.08)",
-                    }}
-                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                    className="group bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/30 flex flex-col h-full cursor-pointer hover:border-primary/30 transition-colors relative"
-                  >
+                  <article className="group bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/30 flex flex-col h-full cursor-pointer hover:border-primary/30 transition-colors relative">
                     {/* Wishlist Button (❤️) */}
                     <button
                       onClick={(e) => handleToggleWishlist(e, product)}
                       disabled={wishlistLoadingId === product._id}
-                      className="absolute top-3 right-3 z-10 p-2 bg-surface/80 backdrop-blur-md rounded-full border border-outline-variant/30 text-primary hover:scale-110 transition shadow-sm disabled:opacity-50 flex items-center justify-center min-w-[32px] min-h-[32px]"
+                      className="absolute top-3 right-3 z-10 p-2 bg-surface/80 rounded-full border border-outline-variant/30 text-primary transition  disabled:opacity-50 flex items-center justify-center min-w-[32px] min-h-[32px]"
                     >
                       {wishlistLoadingId === product._id ? (
                         <FontAwesomeIcon
@@ -284,7 +276,7 @@ export default function AllProductsPage() {
                     </button>
 
                     {/* Image Area with Fixed Syntax */}
-                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-gray-100">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-container-high">
                       <Image
                         src={
                           product.image ||
@@ -294,14 +286,14 @@ export default function AllProductsPage() {
                         alt={product.title || "Product Image"}
                         fill
                         sizes="(max-width:768px) 50vw, (max-width:1200px) 33vw, 25vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="object-cover"
                       />
                     </div>
 
                     {/* Content Details */}
                     <div className="p-4 flex flex-col grow justify-between">
                       <div className="space-y-1">
-                        <h3 className="text-sm font-bold text-on-surface line-clamp-1 group-hover:text-primary transition-colors font-sans">
+                        <h3 className="text-sm font-semibold text-on-surface line-clamp-1 group-hover:text-primary transition-colors font-sans">
                           {product.title}
                         </h3>
                         <p className="text-xs text-outline font-sans">
@@ -310,7 +302,7 @@ export default function AllProductsPage() {
                       </div>
 
                       <div className="flex justify-between items-center mt-3">
-                        <span className="text-lg font-extrabold text-primary font-display">
+                        <span className="text-lg font-semibold text-primary font-display">
                           ৳{product.price?.toLocaleString()}
                         </span>
                         <div className="flex items-center gap-1.5">
@@ -324,7 +316,7 @@ export default function AllProductsPage() {
                         </div>
                       </div>
                     </div>
-                  </motion.article>
+                  </article>
                 </Link>
               ))}
             </div>
@@ -334,12 +326,12 @@ export default function AllProductsPage() {
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-8 bg-surface-container-lowest border border-outline-variant/30 p-4 rounded-2xl">
                 <p className="text-xs text-outline font-sans">
                   Showing{" "}
-                  <span className="text-on-surface font-bold">
+                  <span className="text-on-surface font-semibold">
                     {(currentPage - 1) * ITEMS_PER_PAGE + 1}–
                     {Math.min(currentPage * ITEMS_PER_PAGE, products.length)}
                   </span>{" "}
                   of{" "}
-                  <span className="text-on-surface font-bold">
+                  <span className="text-on-surface font-semibold">
                     {products.length}
                   </span>{" "}
                   products
@@ -349,7 +341,7 @@ export default function AllProductsPage() {
                   <button
                     onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                     disabled={currentPage === 1}
-                    className="h-9 w-9 flex items-center justify-center rounded-xl border border-outline-variant/40 bg-surface text-on-surface-variant hover:bg-surface-container-high disabled:opacity-30 disabled:cursor-not-allowed transition text-sm font-bold"
+                    className="h-9 w-9 flex items-center justify-center rounded-xl border border-outline-variant/40 bg-surface text-on-surface-variant hover:bg-surface-container-high disabled:opacity-30 disabled:cursor-not-allowed transition text-sm font-semibold"
                   >
                     ‹
                   </button>
@@ -378,7 +370,7 @@ export default function AllProductsPage() {
                         <button
                           key={item}
                           onClick={() => setCurrentPage(item)}
-                          className={`h-9 w-9 flex items-center justify-center rounded-xl border text-xs font-bold transition-all ${currentPage === item ? "bg-primary border-primary text-on-primary shadow-sm" : "border-outline-variant/40 bg-surface text-on-surface-variant hover:bg-surface-container-high"}`}
+                          className={`h-9 w-9 flex items-center justify-center rounded-xl border text-xs font-semibold transition-colors ${currentPage === item ? "bg-primary border-primary text-on-primary " : "border-outline-variant/40 bg-surface text-on-primary-variant hover:bg-surface-container-high"}`}
                         >
                           {item}
                         </button>
@@ -390,7 +382,7 @@ export default function AllProductsPage() {
                       setCurrentPage((p) => Math.min(totalPages, p + 1))
                     }
                     disabled={currentPage === totalPages}
-                    className="h-9 w-9 flex items-center justify-center rounded-xl border border-outline-variant/40 bg-surface text-on-surface-variant hover:bg-surface-container-high disabled:opacity-30 disabled:cursor-not-allowed transition text-sm font-bold"
+                    className="h-9 w-9 flex items-center justify-center rounded-xl border border-outline-variant/40 bg-surface text-on-surface-variant hover:bg-surface-container-high disabled:opacity-30 disabled:cursor-not-allowed transition text-sm font-semibold"
                   >
                     ›
                   </button>

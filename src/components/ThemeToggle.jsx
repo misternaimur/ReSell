@@ -9,10 +9,11 @@ export default function ThemeToggle() {
 
   useEffect(() => {
     const saved = localStorage.getItem("naisell-theme");
-    if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
-      const timer = setTimeout(() => {
-        setDark(true);
-      }, 0);
+    if (
+      saved === "dark" ||
+      (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)
+    ) {
+      const timer = setTimeout(() => setDark(true), 0);
       document.documentElement.classList.add("dark");
       return () => clearTimeout(timer);
     }
@@ -33,10 +34,14 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={toggle}
-      className="p-2 rounded-[8px] text-on-surface-variant hover:text-on-surface hover:bg-on-surface/5 transition-colors cursor-pointer"
+      className="relative rounded-lg p-2 text-on-surface-variant transition-colors hover:bg-on-surface/5 hover:text-on-surface"
       aria-label="Toggle theme"
     >
-      <FontAwesomeIcon icon={dark ? faSun : faMoon} className="w-4 h-4" />
+      <FontAwesomeIcon icon={dark ? faSun : faMoon} className="h-4 w-4" />
+      <span
+        className={`absolute right-1 top-1 h-1.5 w-1.5 rounded-full ${dark ? "bg-primary" : "bg-transparent"}`}
+        aria-hidden="true"
+      />
     </button>
   );
 }

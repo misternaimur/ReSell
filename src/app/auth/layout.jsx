@@ -3,11 +3,9 @@ import Footer from "@/components/Site/Footer";
 
 export default function AuthLayout({ children }) {
   return (
-    <div className="flex flex-col min-h-screen bg-[#f1f5f0] font-sans dark:bg-black">
+    <div className="flex min-h-screen flex-col bg-background font-sans">
       <Navbar />
-      <div className="flex-grow">
-        {children}
-      </div>
+      <div className="flex-grow">{children}</div>
       <Footer />
     </div>
   );

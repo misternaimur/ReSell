@@ -90,15 +90,15 @@ const SalesAnalyticsPage = () => {
 
   if (sessionLoading || loading) {
     return (
-      <div className="flex justify-center py-24 text-white">
-        <span className="animate-spin rounded-full h-8 w-8 border-2 border-cyan-500 border-t-transparent"></span>
+      <div className="flex justify-center py-24 text-on-surface">
+        <span className="animate-spin rounded-full h-8 w-8 border-2 border-primary border-t-transparent"></span>
       </div>
     );
   }
 
   if (!session) {
     return (
-      <div className="flex justify-center py-24 text-slate-400 text-sm">
+      <div className="flex justify-center py-24 text-on-surface-variant text-sm">
         Please log in to view your sales analytics.
       </div>
     );
@@ -111,70 +111,70 @@ const SalesAnalyticsPage = () => {
       : 1;
 
   return (
-    <div className="space-y-8 mt-6 pb-12 text-white max-w-6xl mx-auto px-4 sm:px-0">
+    <div className="space-y-8 mt-6 pb-12 text-on-surface max-w-6xl mx-auto px-4 sm:px-0">
       <DashboardHeading
-        title="Sales Analytics"
+        title="Sales analytics"
         description="Visual representation of your store's business performance. Track trends, revenue flows, and your top-performing products."
       />
 
       {/* 📊 Top Stat Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {/* 1. Total Revenue */}
-        <div className="bg-slate-900/40 border border-slate-800 p-6 rounded-2xl shadow-xl flex items-center justify-between">
+        {/* 1. Total revenue */}
+        <div className="bg-surface-container-lowest border border-outline-variant p-6 rounded-2xl  flex items-center justify-between">
           <div className="space-y-1">
-            <p className="text-xs font-medium text-slate-400 uppercase tracking-wider">
-              Total Revenue
+            <p className="text-xs font-medium text-on-surface-variant ">
+              Total revenue
             </p>
-            <h3 className="text-2xl font-bold text-emerald-400">
+            <h3 className="text-2xl font-semibold text-primary">
               ৳ {analyticsData?.stats?.totalRevenue?.toLocaleString() ?? 0}
             </h3>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+          <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
             <FontAwesomeIcon icon={faCircleDollarToSlot} className="w-5 h-5" />
           </div>
         </div>
 
-        {/* 2. Total Products (ডাইনামিকালি ফিল্টার করা কাউন্ট) */}
-        <div className="bg-slate-900/40 border border-slate-800 p-6 rounded-2xl shadow-xl flex items-center justify-between">
+        {/* 2. Total products (ডাইনামিকালি ফিল্টার করা কাউন্ট) */}
+        <div className="bg-surface-container-lowest border border-outline-variant p-6 rounded-2xl  flex items-center justify-between">
           <div className="space-y-1">
-            <p className="text-xs font-medium text-slate-400 uppercase tracking-wider">
-              Total Products
+            <p className="text-xs font-medium text-on-surface-variant ">
+              Total products
             </p>
-            <h3 className="text-2xl font-bold text-slate-100">
+            <h3 className="text-2xl font-semibold text-on-surface">
               {totalProductsCount} Items
             </h3>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
+          <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
             <FontAwesomeIcon icon={faBoxesStacked} className="w-5 h-5" />
           </div>
         </div>
 
-        {/* 3. Total Orders */}
-        <div className="bg-slate-900/40 border border-slate-800 p-6 rounded-2xl shadow-xl flex items-center justify-between">
+        {/* 3. Total orders */}
+        <div className="bg-surface-container-lowest border border-outline-variant p-6 rounded-2xl  flex items-center justify-between">
           <div className="space-y-1">
-            <p className="text-xs font-medium text-slate-400 uppercase tracking-wider">
-              Total Orders
+            <p className="text-xs font-medium text-on-surface-variant ">
+              Total orders
             </p>
-            <h3 className="text-2xl font-bold text-slate-100">
+            <h3 className="text-2xl font-semibold text-on-surface">
               {analyticsData?.stats?.totalOrders ?? 0} Orders
             </h3>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
+          <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
             <FontAwesomeIcon icon={faCartShopping} className="w-5 h-5" />
           </div>
         </div>
 
         {/* 4. Conversion Rate */}
-        <div className="bg-slate-900/40 border border-slate-800 p-6 rounded-2xl shadow-xl flex items-center justify-between">
+        <div className="bg-surface-container-lowest border border-outline-variant p-6 rounded-2xl  flex items-center justify-between">
           <div className="space-y-1">
-            <p className="text-xs font-medium text-slate-400 uppercase tracking-wider">
+            <p className="text-xs font-medium text-on-surface-variant ">
               Conversion Rate
             </p>
-            <h3 className="text-2xl font-bold text-amber-400">
+            <h3 className="text-2xl font-semibold text-primary">
               {analyticsData?.stats?.conversionRate ?? "0.0%"}
             </h3>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+          <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
             <FontAwesomeIcon icon={faChartLine} className="w-5 h-5" />
           </div>
         </div>
@@ -183,26 +183,26 @@ const SalesAnalyticsPage = () => {
       {/* 📊 Main Layout (Charts Area) */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Monthly Sales Trend */}
-        <div className="lg:col-span-2 bg-slate-900/40 backdrop-blur-md border border-slate-800 p-6 rounded-2xl shadow-2xl space-y-6">
+        <div className="lg:col-span-2 bg-surface-container-lowest border border-outline-variant p-6 rounded-2xl  space-y-6">
           <div className="flex justify-between items-center">
             <div>
-              <h3 className="text-base font-bold text-slate-200">
+              <h3 className="text-base font-semibold text-on-surface">
                 Monthly Sales Trend
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-outline">
                 Visual performance of total cashflow generated monthly
               </p>
             </div>
-            <span className="text-xs font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 px-2.5 py-1 rounded-full flex items-center gap-1">
+            <span className="text-xs font-semibold bg-primary/10 text-primary border border-primary/20 px-2.5 py-1 rounded-full flex items-center gap-1">
               H1 2026{" "}
               <FontAwesomeIcon icon={faArrowRight} className="w-2.5 h-2.5" />
             </span>
           </div>
 
           {/* Chart Display */}
-          <div className="h-64 flex items-end gap-3 sm:gap-6 pt-6 border-b border-slate-800 px-2">
+          <div className="h-64 flex items-end gap-3 sm:gap-6 pt-6 border-b border-outline-variant px-2">
             {salesArray.length === 0 ? (
-              <div className="w-full h-full flex items-center justify-center text-xs text-slate-500">
+              <div className="w-full h-full flex items-center justify-center text-xs text-outline">
                 No monthly analytical trends available.
               </div>
             ) : (
@@ -214,14 +214,14 @@ const SalesAnalyticsPage = () => {
                     key={data.month}
                     className="flex-1 flex flex-col items-center group h-full justify-end relative"
                   >
-                    <div className="opacity-0 group-hover:opacity-100 absolute bottom-full mb-2 bg-slate-950 border border-slate-800 text-[11px] px-2 py-1 rounded-md text-cyan-400 font-mono pointer-events-none transition-opacity duration-200 shadow-xl z-10 whitespace-nowrap">
+                    <div className="opacity-0 group-hover:opacity-100 absolute bottom-full mb-2 bg-surface-container-low border border-outline-variant text-xs px-2 py-1 rounded-md text-primary tabular-nums pointer-events-none transition-opacity duration-200  z-10 whitespace-nowrap">
                       ৳{currentAmount.toLocaleString()}
                     </div>
                     <div
                       style={{ height: barHeight }}
-                      className="w-full bg-linear-to-t from-cyan-600/40 to-cyan-400 hover:from-cyan-500 hover:to-cyan-300 rounded-t-lg transition-all duration-500 cursor-pointer shadow-lg shadow-cyan-500/5 group-hover:shadow-cyan-400/20"
+                      className="w-full bg-primary/60 rounded-t-lg transition-colors duration-200 cursor-pointer  "
                     />
-                    <span className="text-xs text-slate-400 mt-2 font-medium">
+                    <span className="text-xs text-on-surface-variant mt-2 font-medium">
                       {data.month}
                     </span>
                   </div>
@@ -231,20 +231,20 @@ const SalesAnalyticsPage = () => {
           </div>
         </div>
 
-        {/* Top Selling Products */}
-        <div className="bg-slate-900/40 backdrop-blur-md border border-slate-800 p-6 rounded-2xl shadow-2xl space-y-6">
+        {/* Top selling products */}
+        <div className="bg-surface-container-lowest border border-outline-variant p-6 rounded-2xl  space-y-6">
           <div>
-            <h3 className="text-base font-bold text-slate-200">
-              Top Selling Products
+            <h3 className="text-base font-semibold text-on-surface">
+              Top selling products
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-outline">
               Highest grossing listed assets inside NaiSell
             </p>
           </div>
 
           <div className="space-y-5 pt-2">
             {analyticsData?.topProducts?.length === 0 ? (
-              <p className="text-xs text-slate-500 text-center py-6">
+              <p className="text-xs text-outline text-center py-6">
                 No top products registered yet.
               </p>
             ) : (
@@ -254,24 +254,24 @@ const SalesAnalyticsPage = () => {
                   className="space-y-2"
                 >
                   <div className="flex justify-between items-center text-xs">
-                    <span className="font-medium text-slate-300 truncate max-w-45">
+                    <span className="font-medium text-on-surface-variant truncate max-w-45">
                       {product.title}
                     </span>
-                    <span className="font-mono text-slate-400 font-semibold">
+                    <span className="tabular-nums text-on-surface-variant font-semibold">
                       {product.sales} sold
                     </span>
                   </div>
 
-                  <div className="w-full h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                  <div className="w-full h-2 bg-surface-container-low rounded-full overflow-hidden border border-outline-variant">
                     <div
                       style={{ width: `${product.percentage ?? 0}%` }}
-                      className="h-full bg-linear-to-r from-cyan-500 to-indigo-500 rounded-full transition-all duration-500"
+                      className="h-full bg-primary rounded-full transition-colors duration-200"
                     />
                   </div>
 
-                  <div className="flex justify-between items-center text-[11px] text-slate-500 pt-0.5">
+                  <div className="flex justify-between items-center text-xs text-outline pt-0.5">
                     <span>Share Velocity</span>
-                    <span className="text-emerald-400 font-medium">
+                    <span className="text-primary font-medium">
                       ৳ {product.revenue?.toLocaleString() ?? 0}
                     </span>
                   </div>

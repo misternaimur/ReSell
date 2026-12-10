@@ -5,7 +5,6 @@
 import React, { useState, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import { motion } from "motion/react";
 import { Button } from "@heroui/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -105,7 +104,7 @@ function CheckoutContent() {
     return (
       <div className="min-h-screen bg-surface flex items-center justify-center">
         <div className="text-center space-y-4">
-          <h2 className="text-2xl font-bold text-on-surface font-display">
+          <h2 className="text-2xl font-semibold text-on-surface font-display">
             Product Not Found
           </h2>
           <Link href="/products">
@@ -131,19 +130,15 @@ function CheckoutContent() {
           <span>Back</span>
         </button>
 
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="space-y-6"
-        >
-          <h1 className="text-2xl font-bold text-on-surface font-display">
+        <div className="space-y-6">
+          <h1 className="text-2xl font-semibold text-on-surface font-display">
             Checkout
           </h1>
 
-          {/* Order Summary */}
+          {/* Order summary */}
           <div className="bg-surface-container-lowest rounded-2xl border border-outline-variant/30 p-6 space-y-4">
-            <h2 className="text-sm font-bold text-on-surface uppercase tracking-wider font-sans">
-              Order Summary
+            <h2 className="text-sm font-semibold text-on-surface font-sans">
+              Order summary
             </h2>
 
             <div className="flex items-center gap-4">
@@ -155,7 +150,7 @@ function CheckoutContent() {
                 />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-bold text-on-surface truncate font-sans">
+                <p className="text-sm font-semibold text-on-surface truncate font-sans">
                   {product.title}
                 </p>
                 <p className="text-xs text-outline font-sans">
@@ -165,16 +160,16 @@ function CheckoutContent() {
                   Qty: {quantity}
                 </p>
               </div>
-              <p className="text-lg font-extrabold text-on-surface font-display">
+              <p className="text-lg font-semibold text-on-surface font-display">
                 ৳{total.toLocaleString()}
               </p>
             </div>
 
             <div className="border-t border-outline-variant/20 pt-4 flex items-center justify-between">
-              <span className="text-sm font-bold text-on-surface font-sans">
+              <span className="text-sm font-semibold text-on-surface font-sans">
                 Total
               </span>
-              <span className="text-xl font-extrabold text-primary font-display">
+              <span className="text-xl font-semibold text-primary font-display">
                 ৳{total.toLocaleString()}
               </span>
             </div>
@@ -182,14 +177,14 @@ function CheckoutContent() {
 
           {/* Payment Info */}
           <div className="bg-surface-container-lowest rounded-2xl border border-outline-variant/30 p-6 space-y-4">
-            <h2 className="text-sm font-bold text-on-surface uppercase tracking-wider font-sans">
-              Payment Method
+            <h2 className="text-sm font-semibold text-on-surface font-sans">
+              Payment method
             </h2>
             <div className="flex items-center gap-3 p-3 rounded-lg bg-primary/5 border border-primary/20">
               <FontAwesomeIcon icon={faLock} className="text-primary" />
               <div>
-                <p className="text-sm font-bold text-on-surface font-sans">
-                  Stripe Secure Payment
+                <p className="text-sm font-semibold text-on-surface font-sans">
+                  Secure payment by Stripe
                 </p>
                 <p className="text-xs text-outline font-sans">
                   Your payment info is encrypted and secure
@@ -205,7 +200,7 @@ function CheckoutContent() {
           <Button
             onClick={handleCheckout}
             disabled={processing}
-            className="w-full bg-primary text-on-primary font-semibold h-12 rounded-2xl shadow-sm hover:bg-primary/95 transition-all font-sans"
+            className="h-12 w-full rounded-lg bg-primary font-sans font-semibold text-on-primary transition-colors hover:bg-primary/90"
           >
             {processing ? (
               <span className="flex items-center gap-2">
@@ -216,7 +211,7 @@ function CheckoutContent() {
               `Pay ৳${total.toLocaleString()}`
             )}
           </Button>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

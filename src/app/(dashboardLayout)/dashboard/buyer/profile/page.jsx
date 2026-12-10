@@ -2,7 +2,7 @@
 
 "use client";
 
-import { useEffect, useMemo,  useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSession } from "@/lib/auth-client";
 import DashboardHeading from "@/components/DashboardHeading";
 import { getBuyerProfile, updateBuyerProfile } from "@/lib/api/buyerActions";
@@ -105,15 +105,15 @@ const BuyerProfilePage = () => {
   const previewImage = useMemo(() => profile.image || "", [profile.image]);
 
   return (
-    <div className="space-y-8 mt-6 pb-12 text-white max-w-5xl mx-auto px-4">
+    <div className="space-y-8 mt-6 pb-12 text-on-surface max-w-5xl mx-auto px-4">
       <DashboardHeading
         title="My Profile"
         description="Keep your personal information current and update your profile photo."
       />
 
-      <div className="bg-slate-900/30 backdrop-blur-md border border-slate-800/80 rounded-2xl shadow-2xl p-6 sm:p-8">
+      <div className="bg-surface-container-lowest border border-outline-variant/80 rounded-2xl  p-6 sm:p-8">
         {loading ? (
-          <div className="text-center py-12 text-slate-400">
+          <div className="text-center py-12 text-on-surface-variant">
             Loading profile...
           </div>
         ) : (
@@ -124,15 +124,15 @@ const BuyerProfilePage = () => {
                   <Image
                     src={previewImage}
                     alt="Profile"
-                    className="h-32 w-32 rounded-full object-cover border-4 border-slate-700 shadow-lg"
+                    className="h-32 w-32 rounded-full object-cover border-4 border-outline-variant "
                   />
                 ) : (
-                  <div className="flex h-32 w-32 items-center justify-center rounded-full border-4 border-slate-700 bg-slate-950/70 text-slate-500">
+                  <div className="flex h-32 w-32 items-center justify-center rounded-full border-4 border-outline-variant bg-surface-container-low text-outline">
                     <FaUserCircle size={72} />
                   </div>
                 )}
 
-                <label className="absolute bottom-1 right-1 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-slate-700 bg-slate-950 text-cyan-400 shadow-lg transition hover:bg-slate-800">
+                <label className="absolute bottom-1 right-1 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-outline-variant bg-surface-container-low text-primary  transition hover:bg-surface-container-high">
                   <FaCamera />
                   <input
                     type="file"
@@ -144,15 +144,15 @@ const BuyerProfilePage = () => {
               </div>
 
               <div className="text-center">
-                <p className="text-sm font-semibold text-slate-200">
+                <p className="text-sm font-semibold text-on-surface">
                   {profile.name || "Buyer"}
                 </p>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-outline">
                   {profile.email || buyerEmail}
                 </p>
               </div>
 
-              <p className="text-center text-xs text-slate-500">
+              <p className="text-center text-xs text-outline">
                 {uploading
                   ? "Uploading image..."
                   : "Click the camera icon to change your photo."}
@@ -161,7 +161,7 @@ const BuyerProfilePage = () => {
 
             <div className="space-y-6">
               <div>
-                <label className="mb-2 block text-sm font-medium text-slate-300">
+                <label className="mb-2 block text-sm font-medium text-on-surface-variant">
                   Full name
                 </label>
                 <input
@@ -170,29 +170,29 @@ const BuyerProfilePage = () => {
                   onChange={(e) =>
                     setProfile((prev) => ({ ...prev, name: e.target.value }))
                   }
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-4 py-3 text-sm text-white outline-none transition focus:border-cyan-500"
+                  className="w-full rounded-xl border border-outline-variant bg-surface-container-low px-4 py-3 text-sm text-on-surface outline-none transition focus:border-primary"
                   placeholder="Your full name"
                 />
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-medium text-slate-300">
+                <label className="mb-2 block text-sm font-medium text-on-surface-variant">
                   Email
                 </label>
                 <input
                   type="email"
                   value={profile.email}
                   disabled
-                  className="w-full rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-3 text-sm text-slate-400"
+                  className="w-full rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-3 text-sm text-on-surface-variant"
                 />
               </div>
 
               <button
                 onClick={handleSave}
                 disabled={saving || uploading}
-                className="rounded-xl bg-linear-to-r from-cyan-500 to-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
+                className="rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
               >
-                {saving ? "Saving..." : "Save Changes"}
+                {saving ? "Saving..." : "Save changes"}
               </button>
             </div>
           </div>

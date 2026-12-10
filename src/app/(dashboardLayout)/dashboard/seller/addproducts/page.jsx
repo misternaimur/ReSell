@@ -129,7 +129,7 @@ const AddProductPage = () => {
   };
 
   return (
-    <div className="space-y-8 mt-6 pb-12 text-white max-w-4xl mx-auto px-4 sm:px-0">
+    <div className="space-y-8 mt-6 pb-12 text-on-surface max-w-4xl mx-auto px-4 sm:px-0">
       <DashboardHeading
         title="Add New Product"
         description="List a new item for sale on NaiSell. Fill in the product details, set your price, and start earning."
@@ -137,27 +137,25 @@ const AddProductPage = () => {
 
       <form onSubmit={handleSubmit}>
         <div
-          className={`bg-slate-900/40 backdrop-blur-md p-6 sm:p-8 rounded-2xl space-y-6 transition-all duration-700 ease-out border ${
-            isSuccess
-              ? "border-emerald-500 ring-4 ring-emerald-500/30 shadow-[0_0_40px_rgba(16,185,129,0.25)] scale-[1.01]"
-              : "border-slate-800 shadow-2xl"
+          className={`bg-surface-container-lowest p-6 sm:p-8 rounded-2xl space-y-6 transition-colors duration-700 ease-out border ${
+            isSuccess ? "border-primary" : "border-outline-variant "
           }`}
         >
           <div className="space-y-2">
-            <label className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
+            <label className="text-xs font-semibold text-on-surface-variant block">
               Image Selection Method
             </label>
-            <div className="grid grid-cols-2 gap-2 bg-slate-950/40 p-1 rounded-xl border border-slate-800 max-w-xs">
+            <div className="grid grid-cols-2 gap-2 bg-surface-container-low p-1 rounded-xl border border-outline-variant max-w-xs">
               <button
                 type="button"
                 onClick={() => {
                   setImageMethod("upload");
                   setFormData((prev) => ({ ...prev, image: "" }));
                 }}
-                className={`flex items-center justify-center gap-2 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer ${
+                className={`flex items-center justify-center gap-2 py-2 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
                   imageMethod === "upload"
-                    ? "bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 shadow-md"
-                    : "text-slate-400 hover:text-slate-200"
+                    ? "bg-primary/20 text-primary border border-primary/30 "
+                    : "text-on-surface-variant hover:text-on-surface"
                 }`}
               >
                 <CloudArrowUpIn className="w-3.5 h-3.5" />
@@ -169,10 +167,10 @@ const AddProductPage = () => {
                   setImageMethod("url");
                   setFormData((prev) => ({ ...prev, image: "" }));
                 }}
-                className={`flex items-center justify-center gap-2 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer ${
+                className={`flex items-center justify-center gap-2 py-2 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
                   imageMethod === "url"
-                    ? "bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 shadow-md"
-                    : "text-slate-400 hover:text-slate-200"
+                    ? "bg-primary/20 text-primary border border-primary/30 "
+                    : "text-on-surface-variant hover:text-on-surface"
                 }`}
               >
                 <Link className="w-3.5 h-3.5" />
@@ -182,12 +180,12 @@ const AddProductPage = () => {
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
+            <label className="text-xs font-semibold text-on-surface-variant block">
               Product Image
             </label>
 
             {imageMethod === "upload" ? (
-              <div className="group flex flex-col items-center justify-center border-2 border-dashed border-slate-800 hover:border-cyan-500/50 bg-slate-950/40 rounded-2xl p-6 transition-all duration-300 relative min-h-40">
+              <div className="group flex flex-col items-center justify-center border-2 border-dashed border-outline-variant hover:border-primary/50 bg-surface-container-low rounded-2xl p-6 transition-colors duration-300 relative min-h-40">
                 <input
                   type="file"
                   accept="image/*"
@@ -203,28 +201,28 @@ const AddProductPage = () => {
                       width={96}
                       height={96}
                       unoptimized
-                      className="w-24 h-24 object-cover rounded-xl border border-slate-700 shadow-xl"
+                      className="w-24 h-24 object-cover rounded-xl border border-outline-variant "
                     />
-                    <span className="text-xs text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded-full border border-cyan-500/20">
+                    <span className="text-xs text-primary bg-primary/10 px-2.5 py-1 rounded-full border border-primary/20">
                       Image Selected (Click to change)
                     </span>
                   </div>
                 ) : (
                   <>
-                    <CloudArrowUpIn className="text-slate-500 group-hover:text-cyan-400 transition-colors mb-3 w-8 h-8" />
-                    <p className="text-sm text-slate-400 text-center">
+                    <CloudArrowUpIn className="text-outline group-hover:text-primary transition-colors mb-3 w-8 h-8" />
+                    <p className="text-sm text-on-surface-variant text-center">
                       Click to browse or drag and drop your product image
                     </p>
-                    <span className="text-[10px] text-slate-600 mt-1">
+                    <span className="text-xs text-outline mt-1">
                       Supports PNG, JPG, JPEG (Max 2MB)
                     </span>
                   </>
                 )}
               </div>
             ) : (
-              <div className="group flex flex-col items-center justify-center border-2 border-dashed border-slate-800 hover:border-cyan-500/50 bg-slate-950/40 rounded-2xl p-6 transition-all duration-300 gap-4">
-                <div className="flex items-center gap-2 text-slate-400 text-sm">
-                  <Link className="w-4 h-4 text-slate-500" />
+              <div className="group flex flex-col items-center justify-center border-2 border-dashed border-outline-variant hover:border-primary/50 bg-surface-container-low rounded-2xl p-6 transition-colors duration-300 gap-4">
+                <div className="flex items-center gap-2 text-on-surface-variant text-sm">
+                  <Link className="w-4 h-4 text-outline" />
                   <span>
                     Provide a high-quality direct URL for your product image
                   </span>
@@ -237,11 +235,11 @@ const AddProductPage = () => {
                   onChange={handleChange}
                   placeholder="https://example.com/image.jpg"
                   required={imageMethod === "url"}
-                  className="w-full max-w-md h-11 px-4 rounded-xl border border-slate-800 bg-slate-900/50 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors font-mono text-sm"
+                  className="w-full max-w-md h-11 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface placeholder:text-outline focus:outline-none focus:border-primary transition-colors tabular-nums text-sm"
                 />
 
                 {formData.image && (
-                  <div className="w-20 h-20 relative border border-slate-700 shadow-md rounded-xl overflow-hidden mt-2">
+                  <div className="w-20 h-20 relative border border-outline-variant  rounded-xl overflow-hidden mt-2">
                     <Image
                       src={formData.image || "/avatar-placeholder.png"}
                       alt="URL Preview"
@@ -256,7 +254,7 @@ const AddProductPage = () => {
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
+            <label className="text-xs font-semibold text-on-surface-variant block">
               Product Title
             </label>
             <input
@@ -266,12 +264,12 @@ const AddProductPage = () => {
               onChange={handleChange}
               placeholder="e.g., iPhone 13 Pro Max"
               required
-              className="w-full h-11 px-4 rounded-xl border border-slate-800 bg-slate-900/50 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors"
+              className="w-full h-11 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface placeholder:text-outline focus:outline-none focus:border-primary transition-colors"
             />
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
+            <label className="text-xs font-semibold text-on-surface-variant block">
               Description
             </label>
             <textarea
@@ -281,17 +279,17 @@ const AddProductPage = () => {
               placeholder="Describe the product features, specifications..."
               required
               rows={4}
-              className="w-full p-4 rounded-xl border border-slate-800 bg-slate-900/50 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors resize-y min-h-25"
+              className="w-full p-4 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface placeholder:text-outline focus:outline-none focus:border-primary transition-colors resize-y min-h-25"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
+              <label className="text-xs font-semibold text-on-surface-variant block">
                 Category
               </label>
               <div className="relative flex items-center">
-                <span className="absolute left-4 text-slate-500">
+                <span className="absolute left-4 text-outline">
                   <Hashtag className="w-4 h-4" />
                 </span>
                 <select
@@ -299,7 +297,7 @@ const AddProductPage = () => {
                   value={formData.category}
                   onChange={handleChange}
                   required
-                  className="w-full h-11 pl-11 pr-4 rounded-xl border border-slate-800 bg-slate-900 text-white focus:outline-none focus:border-cyan-500 transition-colors appearance-none cursor-pointer"
+                  className="w-full h-11 pl-11 pr-4 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface focus:outline-none focus:border-primary transition-colors appearance-none cursor-pointer"
                 >
                   <option value="" disabled hidden>
                     Select Category
@@ -308,20 +306,20 @@ const AddProductPage = () => {
                     <option
                       key={cat}
                       value={cat}
-                      className="bg-slate-900 text-white"
+                      className="bg-surface-container-lowest text-on-surface"
                     >
                       {cat}
                     </option>
                   ))}
                 </select>
-                <span className="absolute right-4 text-slate-500 pointer-events-none">
+                <span className="absolute right-4 text-outline pointer-events-none">
                   ▼
                 </span>
               </div>
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
+              <label className="text-xs font-semibold text-on-surface-variant block">
                 Condition
               </label>
               <div className="relative flex items-center">
@@ -330,7 +328,7 @@ const AddProductPage = () => {
                   value={formData.condition}
                   onChange={handleChange}
                   required
-                  className="w-full h-11 px-4 rounded-xl border border-slate-800 bg-slate-900 text-white focus:outline-none focus:border-cyan-500 transition-colors appearance-none cursor-pointer"
+                  className="w-full h-11 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface focus:outline-none focus:border-primary transition-colors appearance-none cursor-pointer"
                 >
                   <option value="" disabled hidden>
                     Select Condition
@@ -339,13 +337,13 @@ const AddProductPage = () => {
                     <option
                       key={cond}
                       value={cond}
-                      className="bg-slate-900 text-white"
+                      className="bg-surface-container-lowest text-on-surface"
                     >
                       {cond}
                     </option>
                   ))}
                 </select>
-                <span className="absolute right-4 text-slate-500 pointer-events-none">
+                <span className="absolute right-4 text-outline pointer-events-none">
                   ▼
                 </span>
               </div>
@@ -354,11 +352,11 @@ const AddProductPage = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
+              <label className="text-xs font-semibold text-on-surface-variant block">
                 Price (BDT)
               </label>
               <div className="relative flex items-center">
-                <span className="absolute left-4 text-slate-500 text-sm font-semibold">
+                <span className="absolute left-4 text-outline text-sm font-semibold">
                   ৳
                 </span>
                 <input
@@ -368,17 +366,17 @@ const AddProductPage = () => {
                   onChange={handleChange}
                   placeholder="0.00"
                   required
-                  className="w-full h-11 pl-10 pr-4 rounded-xl border border-slate-800 bg-slate-900/50 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors"
+                  className="w-full h-11 pl-10 pr-4 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface placeholder:text-outline focus:outline-none focus:border-primary transition-colors"
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
+              <label className="text-xs font-semibold text-on-surface-variant block">
                 Stock Quantity
               </label>
               <div className="relative flex items-center">
-                <span className="absolute left-4 text-slate-500">
+                <span className="absolute left-4 text-outline">
                   <Archive className="w-4 h-4" />
                 </span>
                 <input
@@ -388,7 +386,7 @@ const AddProductPage = () => {
                   onChange={handleChange}
                   placeholder="Available Stock"
                   required
-                  className="w-full h-11 pl-11 pr-4 rounded-xl border border-slate-800 bg-slate-900/50 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors"
+                  className="w-full h-11 pl-11 pr-4 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface placeholder:text-outline focus:outline-none focus:border-primary transition-colors"
                 />
               </div>
             </div>
@@ -398,7 +396,7 @@ const AddProductPage = () => {
             <button
               type="submit"
               disabled={loading || uploading}
-              className="flex items-center gap-2 bg-linear-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 disabled:opacity-50 text-white font-bold px-8 h-12 rounded-xl shadow-lg transition-all duration-300 cursor-pointer"
+              className="flex items-center gap-2 bg-primary disabled:opacity-50 text-on-primary font-semibold px-8 h-12 rounded-xl  transition-colors duration-300 cursor-pointer"
             >
               {loading
                 ? "Publishing Listing..."

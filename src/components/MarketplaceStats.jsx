@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { motion } from "motion/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faBoxOpen,
@@ -14,25 +13,25 @@ export default function MarketplaceStats({ stats }) {
   const displayStats = [
     {
       id: "products",
-      label: "Total Products",
+      label: "Total products",
       value: stats?.totalProducts ?? 12450,
       icon: faBoxOpen,
     },
     {
       id: "sellers",
-      label: "Total Sellers",
+      label: "Total sellers",
       value: stats?.totalSellers ?? 1820,
       icon: faStore,
     },
     {
       id: "buyers",
-      label: "Total Buyers",
+      label: "Total buyers",
       value: stats?.totalBuyers ?? 9430,
       icon: faUsers,
     },
     {
       id: "orders",
-      label: "Completed Orders",
+      label: "Completed orders",
       value: stats?.completedOrders ?? 8940,
       icon: faCircleCheck,
     },
@@ -46,41 +45,26 @@ export default function MarketplaceStats({ stats }) {
   };
 
   return (
-    <section className="bg-primary py-16 md:py-20 px-4 sm:px-6 lg:px-12 text-on-primary relative overflow-hidden">
-      {/* Background Decorative Circles */}
-      <div className="absolute -top-16 -left-16 w-64 h-64 bg-white/5 rounded-full pointer-events-none" />
-      <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-secondary-container/10 rounded-full pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto relative z-10">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
-          {displayStats.map((stat, index) => (
-            <motion.div
+    <section className="relative overflow-hidden bg-primary px-6 py-16 text-on-primary md:py-20 lg:px-12">
+      <div className="relative z-10 mx-auto max-w-7xl">
+        <div className="grid grid-cols-2 gap-8 md:gap-12 lg:grid-cols-4">
+          {displayStats.map((stat) => (
+            <div
               key={stat.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 0.5,
-                delay: index * 0.1,
-                ease: "easeOut",
-              }}
-              className="flex flex-col items-center text-center space-y-3 p-4 rounded-xl hover:bg-white/5 transition-colors duration-300"
+              className="flex flex-col items-center space-y-3 p-4 text-center"
             >
-              {/* Icon Container */}
-              <div className="w-12 h-12 rounded-full bg-white/10 text-secondary-container flex items-center justify-center text-xl shadow-inner">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-surface-container-lowest/10 text-xl text-primary-container">
                 <FontAwesomeIcon icon={stat.icon} />
               </div>
 
-              {/* Counter Value */}
-              <h3 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-on-primary font-display">
+              <h3 className="font-display text-3xl font-semibold tabular-nums tracking-tight text-on-primary sm:text-4xl md:text-5xl">
                 {formatNumber(stat.value)}
               </h3>
 
-              {/* Label */}
-              <p className="text-xs sm:text-sm text-on-primary-container font-medium uppercase tracking-wider font-sans">
+              <p className="font-sans text-xs font-medium text-on-primary/80 sm:text-sm">
                 {stat.label}
               </p>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

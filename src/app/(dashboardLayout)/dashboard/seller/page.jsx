@@ -107,9 +107,7 @@ const MyProducts = () => {
       title: "Your Products",
       value: `${stats.totalProducts} pcs`,
       desc: "Number of products listed by you",
-      icon: <FontAwesomeIcon icon={faBox} className="w-5 h-5 text-cyan-400" />,
-      bgGradient: "from-cyan-500/10 to-transparent",
-      borderColor: "hover:border-cyan-500/30",
+      icon: <FontAwesomeIcon icon={faBox} className="w-5 h-5 text-primary" />,
     },
     {
       title: "Total Sales",
@@ -118,38 +116,28 @@ const MyProducts = () => {
       icon: (
         <FontAwesomeIcon
           icon={faShoppingBag}
-          className="w-5 h-5 text-emerald-400"
+          className="w-5 h-5 text-primary"
         />
       ),
-      bgGradient: "from-emerald-500/10 to-transparent",
-      borderColor: "hover:border-emerald-500/30",
     },
     {
-      title: "Total Revenue",
+      title: "Total revenue",
       value: `৳ ${stats.totalRevenue.toLocaleString()}`,
       desc: "Earnings from completed orders",
-      icon: (
-        <FontAwesomeIcon icon={faCoins} className="w-5 h-5 text-amber-400" />
-      ),
-      bgGradient: "from-amber-500/10 to-transparent",
-      borderColor: "hover:border-amber-500/30",
+      icon: <FontAwesomeIcon icon={faCoins} className="w-5 h-5 text-primary" />,
     },
     {
-      title: "Pending Orders",
+      title: "Pending orders",
       value: stats.pendingOrders,
       desc: "Orders waiting for your action",
-      icon: (
-        <FontAwesomeIcon icon={faClock} className="w-5 h-5 text-rose-400" />
-      ),
-      bgGradient: "from-rose-500/10 to-transparent",
-      borderColor: "hover:border-rose-500/30",
+      icon: <FontAwesomeIcon icon={faClock} className="w-5 h-5 text-primary" />,
     },
   ];
 
   return (
-    <div className="space-y-10 mt-6 pb-12 text-white max-w-6xl mx-auto px-4 sm:px-0">
+    <div className="space-y-10 mt-6 pb-12 text-on-surface max-w-6xl mx-auto px-4 sm:px-0">
       <DashboardHeading
-        title="My Products & Overview"
+        title="My products & Overview"
         description="Manage your inventory, monitor sales, and check product approval status."
       />
 
@@ -165,18 +153,18 @@ const MyProducts = () => {
           : cardItems.map((card, index) => (
               <div
                 key={index}
-                className="relative overflow-hidden group p-5 bg-surface-container border border-outline-variant/60 rounded-2xl shadow-sm transition-all duration-300 transform hover:-translate-y-1"
+                className="group relative overflow-hidden rounded-2xl border border-outline-variant/60 bg-surface-container p-5 transition-colors hover:border-primary/30"
               >
                 <div className="flex justify-between items-start">
                   <div className="space-y-2">
-                    <p className="text-xs text-on-surface-variant font-semibold uppercase tracking-wider">
+                    <p className="text-xs text-on-surface-variant font-semibold ">
                       {card.title}
                     </p>
-                    <h3 className="text-2xl font-bold font-mono tracking-tight text-on-surface">
+                    <h3 className="font-sans text-2xl font-semibold tabular-nums tracking-tight text-on-surface">
                       {card.value}
                     </h3>
                   </div>
-                  <div className="p-3 bg-surface-container-high rounded-xl border border-outline-variant group-hover:scale-110 transition-transform flex items-center justify-center w-11 h-11">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-outline-variant bg-surface-container-high">
                     {card.icon}
                   </div>
                 </div>
@@ -188,18 +176,18 @@ const MyProducts = () => {
       </div>
 
       {/* 🛍️ ২. লাইভ প্রোডাক্ট লিস্ট টেবিল/গ্রিড সেকশন */}
-      <div className="bg-surface-container border border-outline-variant/60 rounded-2xl overflow-hidden shadow-sm">
+      <div className="bg-surface-container border border-outline-variant/60 rounded-2xl overflow-hidden ">
         <div className="p-6 border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
           <div>
-            <h3 className="text-xl font-bold text-on-surface">
-              Products Inventory
+            <h3 className="text-xl font-semibold text-on-surface">
+              Products inventory
             </h3>
             <p className="text-xs text-on-surface-variant mt-1">
               List of all products uploaded by {sellerEmail}
             </p>
           </div>
           <span className="px-3 py-1 bg-primary/10 text-xs font-semibold rounded-full text-primary border border-primary/20">
-            Total: {products.length} Items
+            Total: {products.length} items
           </span>
         </div>
 
@@ -220,7 +208,7 @@ const MyProducts = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-surface-container-low text-on-surface-variant text-xs font-semibold uppercase tracking-wider border-b border-outline-variant">
+                <tr className="bg-surface-container-low text-on-surface-variant text-xs font-semibold border-b border-outline-variant">
                   <th className="p-4 pl-6">Product</th>
                   <th className="p-4">Category</th>
                   <th className="p-4">Condition</th>
@@ -249,7 +237,7 @@ const MyProducts = () => {
                         <h4 className="font-semibold text-on-surface line-clamp-1 max-w-45">
                           {product.title}
                         </h4>
-                        <span className="text-[10px] text-on-surface-variant/80 font-mono">
+                        <span className="text-xs text-on-surface-variant/80 tabular-nums">
                           ID: {product._id?.substring(0, 8)}...
                         </span>
                       </div>
@@ -268,12 +256,12 @@ const MyProducts = () => {
                     </td>
 
                     {/* প্রাইস */}
-                    <td className="p-4 font-mono font-semibold text-secondary">
+                    <td className="p-4 tabular-nums font-semibold text-secondary">
                       ৳ {Number(product.price).toLocaleString()}
                     </td>
 
                     {/* স্টক */}
-                    <td className="p-4 font-mono text-on-surface-variant">
+                    <td className="p-4 tabular-nums text-on-surface-variant">
                       {product.stock} pcs
                     </td>
 
@@ -297,7 +285,7 @@ const MyProducts = () => {
                       <div className="flex items-center justify-center gap-3">
                         <button
                           title="Edit Product"
-                          className="p-2 bg-surface-container-high hover:bg-primary/20 hover:text-primary rounded-lg border border-outline-variant transition-all"
+                          className="p-2 bg-surface-container-high hover:bg-primary/20 hover:text-primary rounded-lg border border-outline-variant transition-colors"
                         >
                           <FontAwesomeIcon
                             icon={faEdit}
@@ -307,7 +295,7 @@ const MyProducts = () => {
                         <button
                           title="Delete Product"
                           onClick={() => handleDelete(product._id)}
-                          className="p-2 bg-surface-container-high hover:bg-error/20 hover:text-error rounded-lg border border-outline-variant transition-all"
+                          className="p-2 bg-surface-container-high hover:bg-error/20 hover:text-error rounded-lg border border-outline-variant transition-colors"
                         >
                           <FontAwesomeIcon
                             icon={faTrash}

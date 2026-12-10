@@ -49,11 +49,13 @@ const BuyerOverviewPage = () => {
               productName: order.product?.title || "Product Purchase",
               image: order.product?.images?.[0] || "",
               price: order.totalAmount || 0,
-              date: order.orderDate ? new Date(order.orderDate).toLocaleDateString("en-US", {
-                year: "numeric",
-                month: "short",
-                day: "numeric",
-              }) : "Recent",
+              date: order.orderDate
+                ? new Date(order.orderDate).toLocaleDateString("en-US", {
+                    year: "numeric",
+                    month: "short",
+                    day: "numeric",
+                  })
+                : "Recent",
               status: order.status || "Pending",
             }));
             setRecentPurchases(mappedOrders);
@@ -89,14 +91,14 @@ const BuyerOverviewPage = () => {
 
       {/* 📊 বায়ার স্ট্যাটস কার্ড গ্রিড */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        {/* Total Orders */}
-        <div className="bg-surface-container border border-outline-variant/60 shadow-sm rounded-2xl">
+        {/* Total orders */}
+        <div className="bg-surface-container border border-outline-variant/60  rounded-2xl">
           <div className="p-6 flex flex-row items-center justify-between">
             <div className="space-y-1">
-              <span className="text-on-surface-variant text-xs font-bold uppercase tracking-wider">
-                Total Orders
+              <span className="text-on-surface-variant text-xs font-semibold ">
+                Total orders
               </span>
-              <h2 className="text-3xl font-black text-on-surface tracking-tight">
+              <h2 className="text-3xl font-semibold text-on-surface tracking-tight">
                 {buyerStats?.totalOrders || 0}
               </h2>
             </div>
@@ -106,14 +108,14 @@ const BuyerOverviewPage = () => {
           </div>
         </div>
 
-        {/* Wishlist Count */}
-        <div className="bg-surface-container border border-outline-variant/60 shadow-sm rounded-2xl">
+        {/* Wishlist count */}
+        <div className="bg-surface-container border border-outline-variant/60  rounded-2xl">
           <div className="p-6 flex flex-row items-center justify-between">
             <div className="space-y-1">
-              <span className="text-on-surface-variant text-xs font-bold uppercase tracking-wider">
-                Wishlist Count
+              <span className="text-on-surface-variant text-xs font-semibold ">
+                Wishlist count
               </span>
-              <h2 className="text-3xl font-black text-secondary tracking-tight">
+              <h2 className="text-3xl font-semibold text-secondary tracking-tight">
                 {buyerStats?.wishlistCount || 0}
               </h2>
             </div>
@@ -124,14 +126,17 @@ const BuyerOverviewPage = () => {
         </div>
       </div>
 
-      {/* 📦 Recent Purchases সেকশন */}
+      {/* 📦 Recent purchases সেকশন */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-lg font-bold text-on-background tracking-wide">
-            Recent Purchases
+          <h3 className="text-lg font-semibold text-on-background ">
+            Recent purchases
           </h3>
-          <Link href="/dashboard/buyer/orders" className="text-xs text-primary font-semibold cursor-pointer hover:underline flex items-center gap-1">
-            View Order History <FaArrowRight size={10} />
+          <Link
+            href="/dashboard/buyer/orders"
+            className="text-xs text-primary font-semibold cursor-pointer hover:underline flex items-center gap-1"
+          >
+            View order history <FaArrowRight size={10} />
           </Link>
         </div>
 
@@ -141,7 +146,7 @@ const BuyerOverviewPage = () => {
             recentPurchases.map((item) => (
               <div
                 key={item.id || item._id}
-                className="bg-surface-container-low border border-outline-variant/50 hover:border-outline-variant/80 transition-all duration-300 shadow-sm rounded-2xl"
+                className="bg-surface-container-low border border-outline-variant/50 hover:border-outline-variant/80 transition-colors duration-300  rounded-2xl"
               >
                 <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   {/* প্রোডাক্ট ইনফো */}
@@ -156,7 +161,7 @@ const BuyerOverviewPage = () => {
                         className="rounded-2xl border border-outline-variant object-cover w-16 h-16 shrink-0"
                       />
                     ) : (
-                      <div className="w-16 h-16 rounded-2xl bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary text-xl font-black shrink-0 shadow-inner">
+                      <div className="w-16 h-16 rounded-2xl bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary text-xl font-semibold shrink-0 ">
                         {item.productName
                           ? item.productName[0].toUpperCase()
                           : "P"}
@@ -164,13 +169,13 @@ const BuyerOverviewPage = () => {
                     )}
 
                     <div className="space-y-1">
-                      <h4 className="text-sm font-bold text-on-surface max-w-md line-clamp-1">
+                      <h4 className="text-sm font-semibold text-on-surface max-w-md line-clamp-1">
                         {item.productName}
                       </h4>
                       <p className="text-xs text-on-surface-variant flex items-center gap-1.5">
                         <FaClock size={11} /> {item.date}
                       </p>
-                      <p className="text-sm font-black text-primary mt-1">
+                      <p className="text-sm font-semibold text-primary mt-1">
                         ৳{item.price?.toLocaleString("en-IN") || 0}
                       </p>
                     </div>
@@ -179,20 +184,19 @@ const BuyerOverviewPage = () => {
                   {/* স্ট্যাটাস ও অ্যাকশন বাটন */}
                   <div className="flex items-center justify-between sm:justify-end gap-4 border-t border-outline-variant/40 sm:border-none pt-3 sm:pt-0">
                     <span
-                      className={`capitalize text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1 ${
+                      className={`capitalize text-xs font-semibold px-2.5 py-1 rounded-full flex items-center gap-1 ${
                         item.status === "Delivered" || item.status === "Paid"
                           ? "bg-primary/10 text-primary"
                           : "bg-secondary/10 text-secondary"
                       }`}
                     >
-                      {(item.status === "Delivered" || item.status === "Paid") && (
-                        <FaCheckCircle size={12} />
-                      )}
+                      {(item.status === "Delivered" ||
+                        item.status === "Paid") && <FaCheckCircle size={12} />}
                       {item.status || "Pending"}
                     </span>
 
                     <button className="border border-outline hover:bg-on-surface/5 text-on-surface-variant hover:text-on-surface font-medium text-xs px-3 py-1.5 rounded-xl transition-colors duration-200">
-                      Track Order
+                      Track order
                     </button>
                   </div>
                 </div>

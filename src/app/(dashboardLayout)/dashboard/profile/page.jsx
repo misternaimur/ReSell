@@ -4,7 +4,6 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { motion } from "motion/react";
 import { Button } from "@heroui/react";
 import { useSession } from "@/lib/auth-client";
 import { uploadImage } from "@/utils/uploadImage";
@@ -103,13 +102,9 @@ export default function ProfilePage() {
     return <div className="p-8 animate-pulse space-y-4">...Loading</div>;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 15 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="max-w-2xl p-6"
-    >
-      <h1 className="text-3xl font-bold mb-8">Profile Settings</h1>
-      <div className="bg-white rounded-2xl shadow-sm border p-6 space-y-6">
+    <div className="max-w-2xl p-6">
+      <h1 className="text-3xl font-semibold mb-8">Profile settings</h1>
+      <div className="bg-surface-container-lowest rounded-2xl  border p-6 space-y-6">
         <div className="flex items-center gap-5">
           <div className="relative w-24 h-24 rounded-full overflow-hidden border">
             {image ? (
@@ -121,14 +116,16 @@ export default function ProfilePage() {
                 className="object-cover"
               />
             ) : (
-              <div className="w-full h-full flex items-center justify-center bg-primary text-white text-3xl font-bold">
+              <div className="w-full h-full flex items-center justify-center bg-primary text-on-primary text-3xl font-semibold">
                 {name?.charAt(0)?.toUpperCase() || "U"}
               </div>
             )}
           </div>
           <div>
-            <h2 className="font-bold text-lg">{name || "User"}</h2>
-            <p className="text-sm text-gray-500">{session?.user?.email}</p>
+            <h2 className="font-semibold text-lg">{name || "User"}</h2>
+            <p className="text-sm text-on-surface-variant">
+              {session?.user?.email}
+            </p>
           </div>
         </div>
 
@@ -154,9 +151,9 @@ export default function ProfilePage() {
         <Button
           onClick={handleSave}
           isDisabled={saving || uploading}
-          className="bg-primary text-white"
+          className="bg-primary text-on-primary"
         >
-          {saving ? "Saving..." : "Save Changes"}
+          {saving ? "Saving..." : "Save changes"}
         </Button>
 
         {message && (
@@ -169,6 +166,6 @@ export default function ProfilePage() {
           </p>
         )}
       </div>
-    </motion.div>
+    </div>
   );
 }

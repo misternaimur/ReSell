@@ -10,8 +10,6 @@ if (!uri) throw new Error("MONGODB_URI is not set in .env");
 const client = new MongoClient(uri);
 const db = client.db(process.env.DB_NAME || "nai_sell_db");
 
-
-
 export const auth = betterAuth({
   database: mongodbAdapter(db),
   baseURL: process.env.BETTER_AUTH_URL,
@@ -41,4 +39,3 @@ export const auth = betterAuth({
     },
   },
 });
-

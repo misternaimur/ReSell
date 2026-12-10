@@ -108,14 +108,14 @@ export default function RegisterForm() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-surface px-4 py-12 font-sans">
       {/* মেইন ফর্ম কার্ড কন্টেইনার */}
-      <Card className="w-full max-w-md rounded-2xl border border-outline-variant bg-surface-container-lowest p-8 shadow-[0_4px_16px_rgba(0,0,0,0.06)] transition-all duration-300 hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
+      <Card className="w-full max-w-md rounded-2xl border border-outline-variant bg-surface-container-lowest p-8 shadow-[0_4px_16px_rgba(0,0,0,0.06)] transition-colors duration-300 hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
         {/* ফর্ম হেডার অংশ */}
         <div className="flex flex-col items-center gap-1.5 pb-6 text-center">
-          <h1 className="font-display text-2xl font-bold tracking-tight text-on-surface mt-4">
+          <h1 className="font-display text-2xl font-semibold tracking-tight text-on-surface mt-4">
             Create an Account
           </h1>
           <p className="text-sm text-on-surface-variant font-sans">
-            Join NaiSell Hub curated marketplace
+            Join NaiSell Hub
           </p>
         </div>
 
@@ -142,7 +142,7 @@ export default function RegisterForm() {
                 });
               }
             }}
-            className="w-full border border-outline-variant hover:border-outline text-on-surface font-medium h-11 rounded-[8px] bg-surface-container-lowest hover:bg-surface-container-low transition-all duration-200 text-sm flex items-center justify-center gap-2.5"
+            className="w-full border border-outline-variant hover:border-outline text-on-surface font-medium h-11 rounded-lg bg-surface-container-lowest hover:bg-surface-container-low transition-colors duration-200 text-sm flex items-center justify-center gap-2.5"
           >
             <FontAwesomeIcon
               icon={faGoogle}
@@ -185,7 +185,7 @@ export default function RegisterForm() {
                     <Input
                       {...field}
                       placeholder="John Doe"
-                      className="w-full pl-10 pr-3 py-2 bg-surface-container-low border border-outline-variant rounded-[8px] text-on-surface placeholder-outline hover:border-outline focus:outline-none focus:border-primary transition-colors text-sm font-sans"
+                      className="w-full pl-10 pr-3 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-on-surface placeholder-outline hover:border-outline focus:outline-none focus:border-primary transition-colors text-sm font-sans"
                     />
                   </div>
                   <FieldError className="text-xs text-error mt-1">
@@ -223,7 +223,7 @@ export default function RegisterForm() {
                       {...field}
                       type="email"
                       placeholder="john@example.com"
-                      className="w-full pl-10 pr-3 py-2 bg-surface-container-low border border-outline-variant rounded-[8px] text-on-surface placeholder-outline hover:border-outline focus:outline-none focus:border-primary transition-colors text-sm font-sans"
+                      className="w-full pl-10 pr-3 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-on-surface placeholder-outline hover:border-outline focus:outline-none focus:border-primary transition-colors text-sm font-sans"
                     />
                   </div>
                   <FieldError className="text-xs text-error mt-1">
@@ -245,8 +245,7 @@ export default function RegisterForm() {
                 },
                 validate: {
                   hasUppercase: (v) =>
-                    /[A-Z]/.test(v) ||
-                    "Must contain at least one uppercase letter",
+                    /[A-Z]/.test(v) || "Include at least one capital letter",
                   hasNumber: (v) =>
                     /[0-9]/.test(v) || "Must contain at least one number",
                 },
@@ -268,11 +267,11 @@ export default function RegisterForm() {
                       {...field}
                       type="password"
                       placeholder="Enter your password"
-                      className="w-full pl-10 pr-3 py-2 bg-surface-container-low border border-outline-variant rounded-[8px] text-on-surface placeholder-outline hover:border-outline focus:outline-none focus:border-primary transition-colors text-sm font-sans"
+                      className="w-full pl-10 pr-3 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-on-surface placeholder-outline hover:border-outline focus:outline-none focus:border-primary transition-colors text-sm font-sans"
                     />
                   </div>
                   <Description className="text-xs text-on-surface-variant/70 mt-1 font-sans">
-                    Must be at least 8 characters with 1 uppercase and 1 number
+                    Must be at least 8 characters with 1 and 1 number
                   </Description>
                   <FieldError className="text-xs text-error mt-1">
                     {errors.password?.message}
@@ -299,7 +298,7 @@ export default function RegisterForm() {
                     aria-label="Select your role"
                   >
                     {/* ড্রপডাউন ট্রিগার বাটন */}
-                    <Select.Trigger className="w-full flex items-center gap-2 px-3.5 py-2 bg-surface-container-low border border-outline-variant rounded-[8px] text-on-surface hover:border-outline data-[focus=true]:border-primary transition-colors text-sm font-sans">
+                    <Select.Trigger className="w-full flex items-center gap-2 px-3.5 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-on-surface hover:border-outline data-[focus=true]:border-primary transition-colors text-sm font-sans">
                       <FontAwesomeIcon
                         icon={faUserTag}
                         className="text-outline text-sm font-sans"
@@ -309,7 +308,7 @@ export default function RegisterForm() {
                     </Select.Trigger>
 
                     {/* ড্রপডাউন অপশন লিস্ট */}
-                    <Select.Popover className="border border-outline-variant bg-surface-container-lowest rounded-lg shadow-xl p-1 text-on-surface">
+                    <Select.Popover className="border border-outline-variant bg-surface-container-lowest rounded-lg  p-1 text-on-surface">
                       <ListBox>
                         <ListBox.Item
                           id="buyer"
@@ -341,7 +340,7 @@ export default function RegisterForm() {
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="mt-2 w-full bg-primary hover:bg-primary-container text-on-primary font-semibold py-2.5 rounded-[8px] active:scale-[0.98] transition-all text-sm flex items-center justify-center gap-2 shadow-sm disabled:opacity-70 disabled:cursor-not-allowed font-sans"
+              className="mt-2 w-full bg-primary hover:bg-primary/90 text-on-primary font-semibold py-2.5 rounded-lg transition-colors text-sm flex items-center justify-center gap-2  disabled:opacity-70 disabled:cursor-not-allowed font-sans"
             >
               <FontAwesomeIcon icon={faCheck} />
               {isSubmitting ? "Registering..." : "Register"}
