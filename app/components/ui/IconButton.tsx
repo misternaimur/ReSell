@@ -17,7 +17,7 @@ const IconButton = ({
     className = '',
 }: IconButtonProps) => {
     const baseClasses =
-        'inline-flex h-9 w-9 items-center justify-center rounded-full text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-950';
+        'inline-flex h-11 w-11 items-center justify-center rounded-lg border border-transparent text-[#4a4f48] transition-colors duration-150 ease-out hover:border-[#c3c7be]/70 hover:bg-[#f0f2eb] hover:text-[#146b35]';
 
     if (href) {
         return (

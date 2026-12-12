@@ -19,19 +19,13 @@ const NavLink = ({ href, children, onClick, className = '' }: NavLinkProps) => {
         <Link
             href={href}
             onClick={onClick}
-            className={`relative py-5 text-sm font-medium transition-colors ${
+            className={`relative inline-flex min-h-[44px] items-center rounded-lg px-3.5 py-2 text-[15px] font-medium transition-colors duration-150 ease-out ${
                 isActive
-                    ? 'text-gray-900'
-                    : 'text-gray-500 hover:text-gray-900'
+                    ? 'bg-[#146b35]/10 text-[#146b35]'
+                    : 'text-[#4a4f48] hover:bg-[#f0f2eb] hover:text-[#151817]'
             } ${className}`}
         >
             {children}
-            {isActive && (
-                <span
-                    aria-hidden="true"
-                    className="absolute right-0 bottom-0 left-0 h-0.5 rounded-full bg-[#1E4631]"
-                />
-            )}
         </Link>
     );
 };

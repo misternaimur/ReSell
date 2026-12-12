@@ -4,7 +4,7 @@
  */
 const nextConfig = {
   // Next.js-er built-in React Compiler option code optimization-er jonno
-  reactCompiler: true,
+  reactCompiler: false,
 
   // External icons package bundle config support
   transpilePackages: ["@gravity-ui/icons"],

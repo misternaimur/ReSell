@@ -2,11 +2,11 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import Logo from './Logo';
 import NavLink from '../ui/NavLink';
 import Button from '../ui/Button';
 import IconButton from '../ui/IconButton';
+import SearchInput from '../ui/SearchInput';
 
 const navLinks = [
     { label: 'Home', href: '/' },
@@ -18,182 +18,171 @@ const navLinks = [
 const Navbar = () => {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+    const closeMobileMenu = () => setMobileMenuOpen(false);
+
     return (
-        <header className="sticky top-0 z-50 w-full border-t-[3px] border-t-[#1E4631] border-b border-b-gray-200 bg-white">
-            <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-                {/* Left: Brand Logo + Navigation Links */}
-                <div className="flex items-center gap-10">
-                    <Logo />
+        <header className="sticky top-0 z-50 w-full bg-[#ffffff]">
+            
 
-                    {/* Desktop Navigation */}
-                    <div className="hidden items-center gap-7 md:flex">
-                        {navLinks.map((link) => (
-                            <NavLink key={link.href} href={link.href}>
-                                {link.label}
-                            </NavLink>
-                        ))}
+            {/* Main Navigation Bar */}
+            <div className="border-b border-[#e2e4dc]">
+                <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 py-3 sm:px-8 lg:gap-6 lg:px-12">
+                    {/* Left: Brand Logo + Desktop Navigation Links */}
+                    <div className="flex items-center gap-8">
+                        <Logo />
+
+                        <nav aria-label="Main navigation" className="hidden items-center gap-1.5 lg:flex">
+                            {navLinks.map((link) => (
+                                <NavLink key={link.href} href={link.href}>
+                                    {link.label}
+                                </NavLink>
+                            ))}
+                        </nav>
                     </div>
-                </div>
 
-                {/* Right: Utility Icons + Divider + Auth & CTA */}
-                <div className="hidden items-center gap-2 md:flex">
-                    <IconButton ariaLabel="Toggle dark mode">
-                        <svg
-                            className="h-4.5 w-4.5"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth={1.75}
-                            viewBox="0 0 24 24"
+                    {/* Center: Search Bar (Tablet & Desktop) */}
+                    <div className="hidden max-w-xs flex-1 md:block xl:max-w-sm">
+                        <SearchInput />
+                    </div>
+
+                    {/* Right: Utility Icons + Divider + Auth & CTA (Desktop) */}
+                    <div className="hidden items-center gap-1.5 lg:flex">
+                        <IconButton href="/wishlist" ariaLabel="Wishlist">
+                            <svg
+                                className="h-5 w-5"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth={1.75}
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"
+                                />
+                            </svg>
+                        </IconButton>
+
+                        <IconButton href="/cart" ariaLabel="Shopping bag" className="relative">
+                            <svg
+                                className="h-5 w-5"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth={1.75}
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"
+                                />
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    d="M3 6h18M16 10a4 4 0 01-8 0"
+                                />
+                            </svg>
+                            <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[#a8ef16] ring-2 ring-[#ffffff]" />
+                        </IconButton>
+
+                        <span
                             aria-hidden="true"
-                        >
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"
-                            />
-                        </svg>
-                    </IconButton>
+                            className="mx-2 h-6 w-px bg-[#c3c7be]"
+                        />
 
-                    <IconButton href="/wishlist" ariaLabel="Wishlist">
-                        <svg
-                            className="h-4.5 w-4.5"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth={1.75}
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                        >
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"
-                            />
-                        </svg>
-                    </IconButton>
+                        <Button href="/login" variant="ghost">
+                            Log in
+                        </Button>
 
-                    <IconButton href="/cart" ariaLabel="Shopping bag">
-                        <svg
-                            className="h-4.5 w-4.5"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth={1.75}
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                        >
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"
-                            />
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                d="M3 6h18M16 10a4 4 0 01-8 0"
-                            />
-                        </svg>
-                    </IconButton>
+                        <Button href="/sell" variant="primary" className="group">
+                            Start selling
+                            <svg
+                                className="h-4 w-4 transition-transform duration-150 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth={2}
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    d="M7 17L17 7M7 7h10v10"
+                                />
+                            </svg>
+                        </Button>
+                    </div>
 
-                    <span
-                        aria-hidden="true"
-                        className="mx-2 h-5 w-px bg-gray-200"
-                    />
-
-                    <Button href="/login" variant="ghost">
-                        Log in
-                    </Button>
-
-                    <Button href="/sell" variant="primary" className="px-4 py-2.5">
-                        Start selling
-                        <svg
-                            className="h-3.5 w-3.5"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth={2}
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                        >
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                d="M7 17L17 7M7 7h10v10"
-                            />
-                        </svg>
-                    </Button>
-                </div>
-
-                {/* Mobile Menu Button */}
-                <button
-                    type="button"
-                    onClick={() => setMobileMenuOpen((prev) => !prev)}
-                    aria-label="Toggle navigation menu"
-                    aria-expanded={mobileMenuOpen}
-                    className="inline-flex items-center justify-center rounded-lg p-2 text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-950 md:hidden"
-                >
-                    <svg
-                        className="h-6 w-6"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
+                    {/* Mobile & Tablet Menu Button */}
+                    <button
+                        type="button"
+                        onClick={() => setMobileMenuOpen((prev) => !prev)}
+                        aria-label="Toggle navigation menu"
+                        aria-expanded={mobileMenuOpen}
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#e2e4dc] text-[#151817] transition-colors duration-150 ease-out hover:bg-[#f0f2eb] lg:hidden"
                     >
-                        {mobileMenuOpen ? (
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M6 18L18 6M6 6l12 12"
-                            />
-                        ) : (
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M4 6h16M4 12h16M4 18h16"
-                            />
-                        )}
-                    </svg>
-                </button>
-            </nav>
+                        <svg
+                            className="h-6 w-6"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            {mobileMenuOpen ? (
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                    d="M6 18L18 6M6 6l12 12"
+                                />
+                            ) : (
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                    d="M4 6h16M4 12h16M4 18h16"
+                                />
+                            )}
+                        </svg>
+                    </button>
+                </div>
+            </div>
 
-            {/* Mobile Menu */}
+            {/* Mobile & Tablet Dropdown Menu */}
             {mobileMenuOpen && (
-                <div className="border-t border-gray-200 bg-white px-4 py-4 md:hidden">
-                    <div className="flex flex-col gap-2">
+                <nav
+                    aria-label="Mobile navigation"
+                    className="border-b border-[#e2e4dc] bg-[#f5f6ef] px-4 py-4 shadow-sm lg:hidden"
+                >
+                    <div className="mx-auto flex max-w-[1440px] flex-col gap-2 sm:px-4">
+                        {/* Search bar only for mobile (since md+ shows it in top bar) */}
+                        <div className="mb-1 md:hidden">
+                            <SearchInput />
+                        </div>
+
                         {navLinks.map((link) => (
                             <Link
                                 key={link.href}
                                 href={link.href}
-                                onClick={() => setMobileMenuOpen(false)}
-                                className="rounded-lg px-3 py-2 text-base font-medium text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-950"
+                                onClick={closeMobileMenu}
+                                className="rounded-lg px-3.5 py-2.5 text-base font-medium text-[#151817] transition-colors duration-150 ease-out hover:bg-[#e2e4dc] hover:text-[#146b35]"
                             >
                                 {link.label}
                             </Link>
                         ))}
-                        <hr className="my-2 border-gray-200" />
+
+                        <hr className="my-1.5 border-[#c3c7be]/70" />
+
                         <div className="flex items-center gap-2 px-1 py-1">
-                            <IconButton ariaLabel="Toggle dark mode">
-                                <svg
-                                    className="h-4.5 w-4.5"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth={1.75}
-                                    viewBox="0 0 24 24"
-                                    aria-hidden="true"
-                                >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"
-                                    />
-                                </svg>
-                            </IconButton>
                             <IconButton
                                 href="/wishlist"
                                 ariaLabel="Wishlist"
-                                onClick={() => setMobileMenuOpen(false)}
+                                onClick={closeMobileMenu}
                             >
                                 <svg
-                                    className="h-4.5 w-4.5"
+                                    className="h-5 w-5"
                                     fill="none"
                                     stroke="currentColor"
                                     strokeWidth={1.75}
@@ -207,13 +196,15 @@ const Navbar = () => {
                                     />
                                 </svg>
                             </IconButton>
+
                             <IconButton
                                 href="/cart"
                                 ariaLabel="Shopping bag"
-                                onClick={() => setMobileMenuOpen(false)}
+                                onClick={closeMobileMenu}
+                                className="relative"
                             >
                                 <svg
-                                    className="h-4.5 w-4.5"
+                                    className="h-5 w-5"
                                     fill="none"
                                     stroke="currentColor"
                                     strokeWidth={1.75}
@@ -231,40 +222,44 @@ const Navbar = () => {
                                         d="M3 6h18M16 10a4 4 0 01-8 0"
                                     />
                                 </svg>
+                                <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[#a8ef16] ring-2 ring-[#f5f6ef]" />
                             </IconButton>
                         </div>
-                        <Button
-                            href="/login"
-                            variant="ghost"
-                            onClick={() => setMobileMenuOpen(false)}
-                            className="justify-start"
-                        >
-                            Log in
-                        </Button>
-                        <Button
-                            href="/sell"
-                            variant="primary"
-                            onClick={() => setMobileMenuOpen(false)}
-                            className="w-full py-2.5"
-                        >
-                            Start selling
-                            <svg
-                                className="h-3.5 w-3.5"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth={2}
-                                viewBox="0 0 24 24"
-                                aria-hidden="true"
+
+                        <div className="flex flex-col gap-2 sm:flex-row">
+                            <Button
+                                href="/login"
+                                variant="outline"
+                                onClick={closeMobileMenu}
+                                className="w-full"
                             >
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    d="M7 17L17 7M7 7h10v10"
-                                />
-                            </svg>
-                        </Button>
+                                Log in
+                            </Button>
+                            <Button
+                                href="/sell"
+                                variant="primary"
+                                onClick={closeMobileMenu}
+                                className="group w-full"
+                            >
+                                Start selling
+                                <svg
+                                    className="h-4 w-4 transition-transform duration-150 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth={2}
+                                    viewBox="0 0 24 24"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        d="M7 17L17 7M7 7h10v10"
+                                    />
+                                </svg>
+                            </Button>
+                        </div>
                     </div>
-                </div>
+                </nav>
             )}
         </header>
     );
